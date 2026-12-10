@@ -1,0 +1,14 @@
+{
+  "audit_date": "2026-12-10",
+  "scan_scope": "All tracked files, including data, code, licences and documentation",
+  "tracked_files_scanned": 115,
+  "findings": [],
+  "binary_files": [],
+  "private_history_inherited": false,
+  "public_root_commits": 1,
+  "original_analytical_files_unchanged": 16,
+  "source_code_licence": "MIT",
+  "adapted_database_licence": "ODbL-1.0; original source content licences/notices preserved",
+  "prohibited_files": "No prompts, agent instructions, research records, academic texts, raw datasets, virtual environments, caches or private deployment settings",
+  "limitations": "Heuristic scan plus manual review; full raw-data acquisition/GIS rerun and exact historical regeneration unverified"
+}

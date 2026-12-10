@@ -1,0 +1,26 @@
+# Redistribution audit
+
+Audit date: 10 December 2026. Scope: every retained final data asset, source metadata, attribution, code and documentation. No raw imagery, regional network extract, national grid archive, academic papers or private deployment configuration is redistributed.
+
+## Rights and evidence
+
+| Source | Retained use | Terms and evidence | Required notice/action |
+| --- | --- | --- | --- |
+| IGN ADMIN EXPRESS COG 2026 | Study boundaries; geometry context | Licence Ouverte 2.0; [IGN-published catalogue record](https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe) | Credit IGN, 2026 geography; identify repairs/clipping/reprojection. |
+| L’Institut Paris Region, BEV 2024 | Park geometry, public-access attributes, exact connected components and source attributes | Licence Ouverte 2.0 explicitly declared in the [official regional portal metadata](https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public) | Credit IPR; mixed source dateinfo and portal modification 2026-12-07 retained; mark unions/deduplication/selection. Upstream survey/map references are provenance, not separately copied imagery. |
+| APUR vegetation heights 2021, using IGN imagery upstream | Component statistics, coverage intervals, classification memberships | APUR [ODbL notice and limits of use](https://www.apur.org/open_data/resume_licence_ODbl.pdf), linked by its [source page](https://www.apur.org/fr/open-data-cartes/open-data/hauteur-vegetation-metropole-grand-paris-donnees-raster) | Credit APUR, IGN origin and 2021 observation; preserve uncertainty/limits, source dates and ODbL share-alike. Raw raster excluded. |
+| © OpenStreetMap contributors / Geofabrik | Modeled route distances, reachability and scenario/contribution tables | [OSM copyright and ODbL](https://www.openstreetmap.org/copyright), dated 2026-12-08 extract | Visible OSM attribution and licence link; offer adapted database under ODbL and retain reconstruction code. Raw PBF excluded. |
+| INSEE Filosofi 2021, published 2026-02-12 | Published fiscal grid geometry, population, ages, households, poverty and imputation fields; allocated derived values | [INSEE source](https://www.insee.fr/fr/statistiques/8735162); [INSEE open-data catalogue terms](https://www.insee.fr/fr/information/8184173) specify Licence Ouverte | Credit INSEE, source/publication dates; label uniform allocation and preserve imputation. Public aggregate release only; no individual records or confidential microdata. |
+| Ville de Paris / APUR | Height and coverage classification reference | [Official Paris dataset](https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-espaces-verts-frais/), ODbL | Credit classification source. No source dataset or full document copied. |
+
+`config/source_licences.json` records these terms, evidence links and live portal declarations. Licence texts are in `licenses/`; APUR's source-specific limits remain linked. General source terms do not imply publisher endorsement or accuracy guarantees.
+
+## Bundle-wide disposition
+
+All final analytical data under `dashboard/data/park_size/` and the initial reference component database are offered as a combined adapted database under ODbL 1.0, with original source-content licences/notices preserved. Applying ODbL at database level respects APUR/OSM share-alike; it does not replace source content rights or relicense LO-only source data as MIT. The MIT grant applies to project code and original documentation only. Retained metadata and numerical facts preserve their source obligations.
+
+The adapted database is provided directly in readable GeoJSON/JSON with no DRM, login or proprietary software requirement. Checksums, table schemas, source identification and transformation code are supplied. Builds copy the same downloadable database, provenance and attribution. Public use of maps/charts must keep visible credits and access to the data/licence. Anyone transferring the release must also transfer these notices and the complete final database. No source is assumed redistributable merely because it can be downloaded.
+
+The fixed initial reference asset has the same source lineage and ODbL disposition as the main component asset. Group aggregates, per-grid scenarios, speed/size deltas, sensitivities and contribution records inherit the combined-source treatment. Catalogue, manifests and research context describe that database and retain the same notices. `docs/data-assets.json` inventories every retained final data file and its licence scope.
+
+No essential final dashboard asset was identified as requiring exclusion for a redistribution prohibition. Large raw sources are omitted for size and reproducibility discipline, not because download availability overrides licensing. Their acquisition/generation procedure is documented. Historical provider snapshots may expire or change, so exact reconstruction of the original source bytes remains a limitation. Provider terms must be rechecked when new sources or cities are introduced. This is a source-by-source publication-readiness audit, not a certification of upstream rights or a legal opinion.

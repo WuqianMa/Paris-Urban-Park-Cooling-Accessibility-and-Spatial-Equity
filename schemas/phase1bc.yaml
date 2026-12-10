@@ -1,0 +1,117 @@
+schema_version: '1.0.0'
+crs: EPSG:2154
+source_contract: schemas/phase1a.yaml
+scope: Independent park characterization and conventional pedestrian accessibility; no composite score or temperature model
+phase1b:
+  table: data/harmonized/phase1b/park_characterization.parquet
+  primary_key: park_id
+  geometry: complete source park entity union, all opening/fee statuses; not municipality-clipped
+  area_fields_unit: square metres
+  mutually_exclusive_partition:
+    - confirmed_high_area_m2
+    - confirmed_non_high_area_m2
+    - valid_zero_background_area_m2
+    - unknown_observation_area_m2
+  total_park_area_m2: projected union geometry area; repeated reported hectares are not used
+  confirmed_high_area_m2: source-valid decoded positive height strictly greater than 8 m, no invalid/unverified-height flags
+  confirmed_non_high_area_m2: source-valid decoded positive height at most 8 m; no invalid/unverified-height flags
+  valid_zero_background_area_m2: Phase 1A flag8; high-vegetation status unknown
+  source_nodata_area_m2: Phase 1A flag2 within prepared tiles; high-vegetation status unknown
+  other_invalid_area_m2: remaining invalid, unrecognized or unverified encoded-zero heights within tiles
+  outside_prepared_raster_area_m2: park area outside prepared tile footprints; not inferred source vegetation absence
+  unknown_observation_area_m2: source_nodata_area_m2 + other_invalid_area_m2 + outside_prepared_raster_area_m2
+  unknown_high_status_area_m2: unknown_observation_area_m2 + valid_zero_background_area_m2
+  positive_valid_height_area_m2: confirmed_high_area_m2 + confirmed_non_high_area_m2
+  raster_coverage_area_m2: exact area of park intersecting available tile footprints; not the source-valid observation area
+  high_coverage_lower: confirmed_high_area_m2 / total_park_area_m2; fraction 0–1
+  high_coverage_upper: (confirmed_high_area_m2 + unknown_high_status_area_m2) / total_park_area_m2; fraction 0–1
+  interval_width: high_coverage_upper - high_coverage_lower; fraction 0–1
+  category_thresholds: {Low: '[0,0.25)', Moderate: '[0.25,0.50]', High: '(0.50,1]'}
+  possible_categories_json: JSON array of every threshold category intersecting the closed uncertainty interval
+  definitive_category: nullable string; only populated when the whole uncertainty interval fits one category
+  classification_uncertain: boolean; true when more than one category is possible
+  exploratory_scenario_label: 'UNVALIDATED: source NoData and valid-zero background assumed nonvegetation'
+  exploratory_high_coverage_lower: same as main lower bound
+  exploratory_high_coverage_upper: confirmed high plus other-invalid and outside-prepared areas divided by total; these remaining areas are not zero-filled
+  exploratory_category: nullable category under the labelled assumption, never a validated cooling result
+  numerical_allocation: exact polygon–pixel intersection for boundary pixels; full pixel area for interior pixels; holes and multipart components preserved
+  interpretation: APUR-style source-height proxy; robustness concerns listed semantic uncertainty, not independently established height accuracy or measured air-temperature reduction
+phase1c:
+  eligibility:
+    opening_status: open
+    fee_status: free
+    primary_area: connected open/free polygon component >=10000 m²
+    secondary_scenario: all source-open/free components, irrespective of size
+    note: Free entry and connected-component threshold are explicit conservative implementation choices; no public-access claim is inferred from vegetation ownership
+  walking_edges:
+    path: data/harmonized/phase1c/walking_edges.parquet
+    primary_key: edge_id
+    geometry: LineString between consecutive original OSM nodes
+    fields: [edge_id, osm_way_id, u, v, forward, backward, length_m, highway, foot, access, layer, bridge, tunnel, component_id]
+    length_m: projected metres; positive
+    topology: only shared original node IDs form junctions; grade-separated geometric intersections are not joined
+    direction: vehicle oneway ignored; oneway:foot and directional foot enforced
+  walking_nodes:
+    primary_key: node_id
+    fields: [node_id, component_id, degree, geometry]
+    component_id: weak component index, largest component 0
+  network_node_accessibility:
+    path: data/harmonized/phase1c/network_node_accessibility.parquet
+    primary_key: node_id
+    fields: [node_id, component_id, primary_distance_m, primary_entrance_id, observed_only_distance_m, observed_only_entrance_id, all_sizes_distance_m, all_sizes_entrance_id]
+    distance: shortest tagged-graph distance to candidate entrance, including terminal connector, excluding residential origin connector; null if no directed graph route
+  eligible_destinations:
+    primary_key: destination_id
+    fields: [destination_id, park_id, area_m2, primary_eligible, in_preparation_extent, entrance_count, observed_tagged_entrance_count, geometry]
+    geometry: unioned connected source-open/free component; identity distinct from whole park characterization
+  entrances:
+    primary_key: entrance_id
+    fields: [entrance_id, destination_id, park_id, primary_eligible, evidence, osm_node_id, source_tags_json, park_association, boundary_gap_m, terminal_connector_m, network_node_id, edge_id, edge_fraction, network_snap_m, geometry]
+    evidence_enum: [observed_osm_gate_tag, observed_osm_entrance_tag_near_crossing, inferred_path_boundary_crossing]
+    observed_definition: existing OSM tag, not field-verified park entry; park association may be inferred by proximity
+    inferred_definition: allowed mapped path crosses eligible geometry boundary; not a verified physical gate
+    network_node_id: nullable int64, original OSM node for node attachment
+    edge_id: nullable string, original physical segment for virtual edge attachment
+    edge_fraction: nullable float in [0,1] measured from u to v
+    terminal_connector_m: inferred network/gate/boundary terminal distance, explicit cost
+  population_accessibility:
+    path: data/harmonized/phase1c/population_accessibility.parquet
+    primary_key: [extraction_city_id, grid_id]
+    geometry: positive-area municipal fragment of native source cell
+    source_fields: all Phase 1A count, age, household, imputation and src__ fields retained
+    population: original full-cell fiscal count, unallocated
+    allocated_population: population multiplied by cell_fraction_in_city
+    allocated_other_counts: allocated_<field>, same explicit rule for household, age and source income sum fields
+    allocation_rule: uniform_within_native_cell_area_interpolation
+    allocation_interpretation: uniform within-cell spatial distribution assumption; fractional modeled counts, not official municipal totals
+    imputed_200m: retained nullable boolean
+    imputed_1km: retained nullable boolean
+    source_cell_area_m2: original full-cell geometry area
+    geometry_area_m2: stored clipped fragment area
+    origin_model: representative_point_of_city_cell_fragment
+    origin_attachment_status: attached_with_model_connector or no_unblocked_surface_attachment_within_limit
+    connector_length_m: straight-line origin-to-surface-segment projection cost, checked against mapped linear obstacles; not an observed residential entrance
+    source_scenarios: [primary, observed_only, all_sizes]
+    scenario_fields: '<scenario>_distance_m, <scenario>_entrance_id, <scenario>_park_id, <scenario>_outside_city_entrance, <scenario>_park_buffer_only, <scenario>_served_5min, <scenario>_served_10min'
+    distance_unit: metres including model origin and terminal connectors; null when attachment or directed graph route is unavailable
+    served_definition: distance strictly less than speed_kmh * 1000 / 60 * minutes
+    baseline_speed_kmh: 4.8
+    sensitivity_speed_kmh: 3.6
+    primary_served_10min_slow_speed: same destination and distance with 3.6 km/h
+    missing_route_interpretation: access not demonstrated in this source/model, not observed physical inaccessibility
+    denominator: sum allocated_population over all published fragments, including imputed and unconnected fragments; report imputation and attachment gaps separately
+  verified_route_examples:
+    path: data/harmonized/phase1c/verified_route_examples.parquet
+    geometry: MultiLineString of source network pieces plus explicitly modelled origin/terminal connectors
+    checks: independent NetworkX search distance and geometry length both agree with reported distance within 0.001 m
+  limitations:
+    - static daytime scenario; source opening hours are retained but no date/time access evaluation is claimed
+    - constant ambulatory walking speed; no signal delay, slope, wheelchair or age-specific mobility model
+    - conditional access excluded conservatively; incomplete OSM connections and source access/version conflicts remain explicit
+    - source-tagged entrances, inferred entries and origin/terminal connector assumptions require separate review
+provenance:
+  raw: frozen Phase 0/1A sources only; no new API diagnostics or datasets downloaded in Phases 1B/1C
+  code_config_checksums: reports/phase1bc/manifest_<run-label>.json
+  observed_field_types_and_nulls: reports/phase1bc/observed_schema.json
+  validation: reports/phase1bc/validation.json
+  routes: reports/phase1bc/route_validation.json

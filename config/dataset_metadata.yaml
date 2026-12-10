@@ -1,0 +1,137 @@
+administrative:
+  publisher: IGN
+  source_url: https://geoservices.ign.fr/adminexpress
+  files:
+  - data/raw/admin/communes_2026.geojson
+  observation_year: 2026 administrative geography; population attribute has its own
+    census date
+  version: ADMINEXPRESS-COG.2026 WFS layer
+  license: Licence Ouverte 2.0 (IGN ADMIN EXPRESS); preserve IGN attribution
+  crs: EPSG:4326 export; inspected in EPSG:2154
+  spatial_resolution: Administrative boundary vector, not a gridded measurement
+  coverage: Three configured municipalities; official WFS subset avoids national bulk
+  geometry_type: MultiPolygon
+  missing_value_semantics: Nullable schema attributes; null/empty geometry and code
+    checks recorded
+  quality_limitations: WFS snapshot must be retained for reproducibility; boundary
+    date differs from 2021 socioeconomic/height data
+arrondissements:
+  publisher: IGN
+  source_url: https://data.geopf.fr/wfs/ows
+  files:
+  - data/raw/admin/municipal_arrondissements_2026.geojson
+  observation_year: '2026'
+  version: ADMINEXPRESS-COG.2026 arrondissement_municipal
+  license: Licence Ouverte 2.0 (IGN ADMIN EXPRESS)
+  crs: EPSG:4326
+  spatial_resolution: Municipal arrondissement polygons
+  coverage: Paris, 20 arrondissements 75101–75120; parent 75056
+  geometry_type: MultiPolygon
+  missing_value_semantics: Nullable WFS schema; all 20 expected codes verified
+  quality_limitations: Municipal arrondissements are distinct from departmental arrondissements
+    and Paris Centre governance grouping
+parks:
+  publisher: Institut Paris Region; official Île-de-France open-data portal
+  source_url: https://data.iledefrance.fr/explore/dataset/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/
+  files:
+  - data/raw/parks/ipr_regional.geojson
+  observation_year: BEV2024 label; portal says surveys 2023–2024, linked metadata
+    says late 2023–2025; per-record dateinfo varies
+  version: Full regional export retrieved 2026-12-10; portal modified 2026-12-07;
+    version conflict recorded
+  license: Licence Ouverte 2.0 (Etalab), explicitly in preserved portal metadata
+  crs: EPSG:4326 export; source documentation EPSG:2154
+  spatial_resolution: Surveyed polygon geometry, not pixel resolution
+  coverage: Île-de-France, spatially verified for all initial cities; completeness
+    not demonstrated
+  geometry_type: Polygon / MultiPolygon, with some null geometry records
+  missing_value_semantics: Null strings and geometry; 1111 unknown year, 9999 project,
+    0 closed for dateouvert; statuses 1/2/3/4/9 distinct
+  quality_limitations: Multipart rows repeat park totals; mixed public-access/fee
+    statuses; Paris uses arrondissement and some legacy codes; linked original ArcGIS
+    layer errors; portal/PDF counts and version text conflict
+vegetation:
+  publisher: APUR / IGN
+  source_url: https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer
+  files_glob: data/raw/vegetation/**/*.tif
+  observation_year: 2021 IGN aerial acquisitions
+  version: HAUTEUR_VEGETATION_2021 numeric ImageServer, metadata currentVersion 10.91
+    (software version, not observation year)
+  license: ODbL, APUR landing page links APUR ODbL summary; attribution APUR, IGN
+  crs: EPSG:2154 (ArcGIS wkid 102110 alias)
+  spatial_resolution: Actual 1 m pixels; landing page's 50 cm claim does not describe
+    the acquired service
+  coverage: Initial municipalities plus 1000 m buffer, 61 deduplicated native-resolution
+    tiles; tile coverage verified geometrically
+  geometry_type: Raster, one band, Float32, nearest-neighbor and rasterFunction None
+  missing_value_semantics: TIFF nodata tag absent; all-valid export mask; source identify
+    at TIFF zero says NoData. Positive sample matches original service. Do not equate
+    TIFF zero with measured zero height.
+  encoding: Source documentation says private height=value; public height=value−100;
+    outside MGP height=value−1000. No decoding applied to raw files; unrelated high
+    codes are not guessed.
+  quality_limitations: Source-background vs missing coverage needs clarification before
+    canopy denominators; raw maximum is encoded not height; per-pixel height accuracy
+    unvalidated; source vintage 2021; landing/service metadata conflict
+osm:
+  publisher: OpenStreetMap contributors; regional extract by Geofabrik
+  source_url: https://download.geofabrik.de/europe/france/ile-de-france.html
+  files:
+  - data/raw/osm/ile-de-france-261208.osm.pbf
+  - data/raw/osm/ile-de-france-261208.osm.pbf.md5
+  - data/raw/osm/ile-de-france.geojson
+  observation_year: 2026 snapshot; exact timestamp in PBF header
+  version: Dated Geofabrik snapshot 261208, not mutable latest
+  license: Open Database Licence 1.0; © OpenStreetMap contributors; Geofabrik extracts
+    omit user metadata
+  crs: EPSG:4326 (WGS84 OSM coordinates)
+  spatial_resolution: Irregular vector topology and tagged features
+  coverage: Île-de-France; region polygon containment and local highway-vertex tests
+    in each city
+  geometry_type: Nodes / ways / relations (PBF primitives)
+  missing_value_semantics: Missing tags are unspecified, not false; absent paths/entrances
+    are not proof of no access
+  quality_limitations: Requires later pedestrian profile, access/barrier/entrance
+    and connectivity checks; no routable graph claimed; source date differs from 2021
+    layers
+filosofi:
+  publisher: INSEE
+  source_url: https://www.insee.fr/fr/statistiques/8735162
+  files:
+  - data/raw/filosofi/Filosofi2021_carreaux_200m_gpkg.zip
+  observation_year: 2021 income and fiscal-household data; COG 2021 code field
+  version: Published 2026-02-12; 200 m grid including imputed data, 34 attributes
+  license: Licence Ouverte 2.0, confirmed on corresponding official data.gouv.fr catalogue
+    entry; INSEE source attributed
+  license_evidence_url: https://www.data.gouv.fr/datasets/revenus-pauvrete-et-niveau-de-vie-donnees-carroyees-2019-et-2021-dispositif-fichier-localise-social-et-fiscal-filosofi
+  crs: EPSG:2154 for acquired mainland GeoPackage, verified from file
+  spatial_resolution: 200 m native grid; projected cells are not axis-aligned 200
+    m squares in Lambert-93
+  coverage: ZIP contains mainland, Martinique, Réunion; only mainland member extracted
+    once for indexed reads
+  geometry_type: Polygon
+  missing_value_semantics: i_est_200=1 marks imputed cell, 0 not imputed; i_est_1km
+    flags parent; absent grid cells need not be zero population
+  quality_limitations: Fiscal coverage not all residents; household poverty counts
+    not poor persons; income sum not median; municipal-crossing cells; Paris arrondissement
+    codes; 2021 vs current geography; no race, vehicle availability or observed travel
+cooling_reference:
+  publisher: Ville de Paris, Direction de la Transition Écologique et du Climat; APUR
+    classification
+  source_url: https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-espaces-verts-frais/
+  files:
+  - data/raw/cooling/paris_reference.geojson
+  observation_year: Mixed dynamic opening data and 2024 canopy fields; historical
+    classification described in metadata
+  version: Official full export; metadata modified 2026-12-04
+  license: Open Database Licence (ODbL), explicit in preserved API metadata
+  crs: EPSG:4326 export
+  spatial_resolution: Individual green-space polygons; includes non-park categories
+  coverage: Paris reference only; 984 records, 979 geometrically intersect Paris;
+    no Cachan/Villejuif coverage
+  geometry_type: Polygon / MultiPolygon
+  missing_value_semantics: Nullable hours/status/canopy attributes; unknown schedule
+    is not open/closed; duplicated identifiers not unique park rows
+  quality_limitations: Shade/canopy classification, not observed thermal validation;
+    repeated IDs and sites outside exact municipal polygon; temporally mismatched
+    2024 canopy versus 2021 APUR

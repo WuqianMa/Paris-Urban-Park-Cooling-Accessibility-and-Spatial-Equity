@@ -1,0 +1,105 @@
+{
+  "audit_date": "2026-12-10",
+  "code_license": "MIT (LICENSE); does not relicense third-party data",
+  "database_license": "ODbL-1.0",
+  "database_scope": "dashboard/data/park_size/* and dashboard/data/reference/initial_components.geojson: combined adapted database, with original source content licences and notices preserved",
+  "sources": [
+    {
+      "id": "ign",
+      "publisher": "IGN",
+      "title": "ADMIN EXPRESS COG 2026",
+      "version": "2026 administrative geography",
+      "source_url": "https://geoservices.ign.fr/adminexpress",
+      "license": "Licence Ouverte 2.0",
+      "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "evidence_url": "https://www.data.gouv.fr/api/1/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe/",
+      "obligation": "Credit IGN and boundary vintage; retain source/date and modification notice."
+    },
+    {
+      "id": "ipr",
+      "publisher": "L’Institut Paris Region",
+      "title": "Public green and wooded spaces, BEV 2024",
+      "version": "mixed 2023–2025 source dates; portal modified 2026-12-07",
+      "source_url": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public",
+      "license": "Licence Ouverte 2.0",
+      "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "evidence_url": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public",
+      "obligation": "Credit L’Institut Paris Region, original dateinfo and portal modification date; mark geometry repair, union and accessible-component derivation."
+    },
+    {
+      "id": "apur",
+      "publisher": "APUR; IGN aerial imagery used upstream",
+      "title": "Vegetation height, Métropole du Grand Paris",
+      "version": "2021 observation; native ImageServer 1 m; acquired 2026-12-10",
+      "source_url": "https://www.apur.org/fr/open-data-cartes/open-data/hauteur-vegetation-metropole-grand-paris-donnees-raster",
+      "license": "ODbL 1.0; APUR source notice applies",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "evidence_url": "https://www.apur.org/open_data/resume_licence_ODbl.pdf",
+      "obligation": "Credit APUR, source/date and IGN origin; preserve APUR limits of use; offer adapted database under ODbL without access restrictions."
+    },
+    {
+      "id": "insee",
+      "publisher": "INSEE",
+      "title": "Filosofi 2021, published 200 m grids including imputation",
+      "version": "2021 fiscal observations, published 2026-02-12",
+      "source_url": "https://www.insee.fr/fr/statistiques/8735162",
+      "license": "Licence Ouverte 2.0",
+      "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "evidence_url": "https://www.insee.fr/fr/information/8184173",
+      "obligation": "Credit INSEE, Filosofi 2021 and publication date; preserve imputation indicators; label allocation and modeling changes."
+    },
+    {
+      "id": "osm",
+      "publisher": "© OpenStreetMap contributors; extract by Geofabrik",
+      "title": "Île-de-France pedestrian network",
+      "version": "2026-12-08T21:21:32Z extract",
+      "source_url": "https://download.geofabrik.de/europe/france/ile-de-france.html",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "evidence_url": "https://www.openstreetmap.org/copyright",
+      "obligation": "Display © OpenStreetMap contributors and ODbL link; offer adapted database and reproducible transformations; no restriction on downloads."
+    },
+    {
+      "id": "paris_reference",
+      "publisher": "Ville de Paris, Direction de la Transition Écologique et du Climat; APUR classification",
+      "title": "Îlots de fraîcheur — espaces verts frais",
+      "version": "classification reference, retrieved 2026-12-10; source can change",
+      "source_url": "https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-espaces-verts-frais/",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "evidence_url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/ilots-de-fraicheur-espaces-verts-frais",
+      "obligation": "Credit Ville de Paris / APUR for height and coverage thresholds; raw reference data are not included."
+    }
+  ],
+  "portal_licence_checks": [
+    {
+      "source": "ipr",
+      "url": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public",
+      "checked_on": "2026-12-10",
+      "http_status": 200,
+      "publisher": "L'Institut Paris Region",
+      "declared_licence": "Licence Ouverte v2.0 (Etalab)",
+      "modified": "2026-12-07T05:16:24.995000+00:00"
+    },
+    {
+      "source": "ign",
+      "url": "https://www.data.gouv.fr/api/1/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe/",
+      "checked_on": "2026-12-10",
+      "http_status": 200,
+      "publisher": "Institut national de l'information géographique et forestière",
+      "declared_licence": "lov2",
+      "modified": "2026-11-23T00:00:00+00:00"
+    },
+    {
+      "source": "paris_reference",
+      "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/ilots-de-fraicheur-espaces-verts-frais",
+      "checked_on": "2026-12-10",
+      "http_status": 200,
+      "publisher": "Direction de la Transition Écologique et du Climat - Ville de Paris",
+      "declared_licence": "Open Database License (ODbL)",
+      "modified": "2026-12-04T06:40:15+00:00"
+    }
+  ],
+  "attribution": "Contains information from IGN, L’Institut Paris Region, APUR, INSEE and © OpenStreetMap contributors / Geofabrik, made available under the source licences listed here. Adapted database available under ODbL 1.0.",
+  "modifications": "Spatial selection, geometry repair/deduplication/union, exact accessible components, height decoding and mask flags, grid clipping and allocation, walking distance and scenario summaries; source data are not endorsed by their publishers."
+}

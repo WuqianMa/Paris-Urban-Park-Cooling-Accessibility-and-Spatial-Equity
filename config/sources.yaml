@@ -1,0 +1,28 @@
+schema_version: 1
+admin_layer_prefix: ADMINEXPRESS-COG.2026
+vegetation_test_bbox_l93:
+- 651000
+- 6860000
+- 651256
+- 6860256
+vegetation_test_note: Fixed test window in the initial Paris service; this is a source-format
+  test, not a city assessment sample.
+budgets:
+  max_resource_bytes: 734003200
+  max_total_raw_bytes: 2147483648
+  min_free_disk_bytes: 5368709120
+  request_timeout_seconds: 90
+  retries: 3
+  raster_tile_pixels: 2048
+  raster_resolution_m: 1.0
+  raster_resolution_basis: Actual ImageServer pixelSizeX/Y are 1 m; landing page says
+    50 cm. Do not invent sub-metre observations by upsampling.
+  max_raster_tiles: 300
+sources:
+  admin: https://geoservices.ign.fr/adminexpress
+  parks: https://data.iledefrance.fr/explore/dataset/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/
+  vegetation: https://www.apur.org/fr/open-data-cartes/open-data/hauteur-vegetation-metropole-grand-paris-donnees-raster
+  vegetation_service: https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer
+  pedestrian: https://download.geofabrik.de/europe/france/ile-de-france.html
+  filosofi: https://www.insee.fr/fr/statistiques/8735162
+  cooling_reference: https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-espaces-verts-frais/

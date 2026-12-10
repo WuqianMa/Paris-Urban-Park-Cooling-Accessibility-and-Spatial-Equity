@@ -1,0 +1,154 @@
+schema_version: '1.0.0'
+scope: Phases 1D and 1E only; complete two-speed target-set experiments and aggregate spatial equity
+measurement_crs: EPSG:2154
+dashboard_geometry_crs: EPSG:4326
+default_speed: {speed_id: s3p6, kmh: 3.6, role: policy_aligned_reference}
+comparison_speed: {speed_id: s4p8, kmh: 4.8, role: comparison}
+minutes_threshold: 10
+comparator: strictly_less_than
+speed_reference: Institut Paris Region, October 2026 accompanying note, physical page 2; 600 m in ten minutes at 3.6 km/h
+model_alignment_limit: Retained INSEE 200 m fragment origins, OSM topology and strict comparator; not replication of IPR 500 m mesh/network-average/BD TOPO model
+held_fixed_across_cases_and_speeds:
+  - source-open/free connected-component eligibility >=10000 m² from accepted Phase 1C
+  - source network topology, costs, restrictions, boundaries and preparation extent
+  - population fragment origin points, accepted snaps and connectors
+  - entrance assumptions within each declared entrance sensitivity
+  - count fields, allocation and imputation policy within each paired experiment
+  - height >8 m and high-coverage threshold strictly >50%
+cases:
+  A: all eligible accessible components
+  B: component lower high-vegetation fraction >0.50
+  C: component upper high-vegetation fraction >0.50
+  X: exploratory unvalidated NoData and valid-zero background as nonvegetation; other invalid/unprepared areas remain unknown; exploratory upper fraction >0.50
+nesting:
+  destination_sets: B subset X subset C subset A
+  distances: A <= C <= X <= B, with missing graph routes interpreted as infinity only for mathematical checks
+  coverage: A >= C >= X >= B
+  primary_semantic_cooling_interval: B..C at fixed allocation, imputation, entrances, speed and threshold
+  exploratory_semantic_cooling_interval: B..X under explicitly unvalidated nonvegetation assumption
+tables:
+  destination_cooling:
+    primary_key: destination_id
+    geometry: exactly the publicly accessible component used as the routing destination
+    fields: [destination_id, park_id, names_json, accessible_area_m2, routing_geometry_sha256, geometry_role, parent_geometry_identical, characterization_basis, case_A, case_B, case_C, case_X]
+    statistics: Phase 1B exact area partitions, quality indicators and fractions, recalculated if parent geometry differs
+    denominator: accessible_area_m2 equals total_park_area_m2 equals geometry area; never borrow whole-park characteristics for a different geometry
+    audit_fields: parent_high_lower_for_audit_only and parent_high_upper_for_audit_only are never routing filters
+  grid_distances:
+    primary_key: [city_id, grid_id, entrance_scenario, case]
+    geometry: none; join population_grids by city_id + grid_id
+    fields: [distance_m, entrance_id, routing_basis, distance_context_valid, origin_attachment_status, snapped_edge_id, connector_length_m, boundary_context_margin_m]
+    distance_m: shortest distance within accepted graph including accepted connectors; null for absent attachment/route
+    distance_context_valid: finite distance below minimum origin-to-preparation-boundary margin; qualifying 600/800 m routes are protected
+    cached_A: reused exactly from Phase 1C for each entrance scenario
+  node_distances:
+    primary_key: node_id
+    geometry: original cached OSM node position
+    fields: node_id, component_id, and distance_m/entrance_id columns for each entrance scenario and A/B/C/X set
+    speed_independence: node costs are shared by both walking speeds
+  population_grids:
+    primary_key: [city_id, grid_id]
+    geometry: original accepted municipal cell fragment
+    source_fields: all accepted source counts, age, household, src__ attributes and imputation flags retained
+    cell_fraction_in_city: accepted geometric allocation fraction
+    centroid_allocation_factor: 0 or 1; full native cell assigned by original native-cell centroid, deterministic municipality-code tie break
+    whole_cell_in_city: topological coverage of full source cell by municipality; controls conditional allocation bounds
+    origin_attachment_status: unchanged from Phase 1C
+  grid_scenarios:
+    primary_key: [city_id, grid_id, experiment_id, entrance_scenario]
+    experiment_id: '<speed_id>_<case>'
+    core_matrix: true for A/B/C, false for exploratory X; six core experiments per city and evidence scenario
+    fields: [speed_id, speed_kmh, speed_role, case, distance_m, travel_time_min, served, access_status, minutes_threshold, distance_budget_m, cooling_access_state, distance_context_valid]
+    travel_time_min: distance_m / (speed_kmh * 1000 / 60)
+    served: finite distance strictly less than 600 m at 3.6 km/h or 800 m at 4.8 km/h
+    access_status_enum: [served, not_within_threshold, no_mapped_route_to_target, origin_unattached]
+    cooling_access_state_enum: [confirmed_high_access, vegetation_uncertain, conventional_only, not_demonstrated]
+  group_coverage:
+    primary_key: [city_id, speed_id, case, entrance_scenario, allocation, imputation, group_id]
+    groups: total population; all 11 native age groups including unknown age; households; poor households; nonpoor households
+    unit: persons for population/age; households for household groups
+    denominator: sum of the selected group's allocated counts after the declared imputation policy
+    covered_count: sum of those same group counts with served true
+    coverage_rate: covered_count / denominator; fraction 0–1, null for zero denominator
+    poor_household_denominator: poor households, not all households and never persons
+    age_denominator: persons in that age group, not total population
+    household_equity_reference: all-household coverage; person/age reference is all-population coverage
+    change_vs_A_count: covered_count minus matched A covered count
+    change_vs_A_pp: 100 times rate difference from matched A, same denominator and all parameters
+    allocation_bounds: allocation_count_lower/upper and allocation_rate_lower/upper; conditional sharp bounds for arbitrary boundary-cell allocation at fixed source counts and fragment-origin status
+    semantic_bounds: semantic_covered_count_lower/upper and semantic_coverage_rate_lower/upper; A..A for conventional, B..C for core cooled cases, B..X for exploratory
+    combined_bounds: combined_count_lower/upper and combined_rate_lower/upper; semantic and boundary allocation uncertainty jointly
+    sensitivity_change: explicit count, denominator-count and percentage-point changes versus baseline area_uniform/include_all/tagged_and_inferred for the same speed/case/group
+    interpretation: descriptive aggregate spatial model; no individual inference, causal effect or confidence-interval claim
+  cooling_effects:
+    primary_key: [city_id, speed_id, entrance_scenario, allocation, imputation, group_id]
+    definite_loss_count: A_count - C_count
+    potential_loss_count: A_count - B_count
+    vegetation_sensitive_count: C_count - B_count
+    loss_with_allocation_bounds: conditional joint allocation bounds using lower lost set A minus C and upper lost set A minus B
+    exploratory: X count and X minus B uncertainty stored separately
+  distance_changes:
+    primary_key: [city_id, speed_id, case, entrance_scenario, allocation, imputation, group_id]
+    cases: B/C/X compared with matched A
+    paired_context_valid_count: group-count denominator for finite, context-certified paired distances; differs from whole-city denominator
+    mean_added_distance_m: group-count-weighted mean filtered minus A distance in this paired cohort
+    mean_added_time_min: mean_added_distance_m divided by speed_kmh * 1000 / 60
+    missing: no-route and context-uncertified group counts reported separately; missing distances are never zero-filled
+  speed_differences:
+    primary_key: [city_id, case, entrance_scenario, allocation, imputation, group_id]
+    comparison: 4.8 minus 3.6 km/h, holding all other parameters and denominators identical
+    fields: [covered_count_reference, covered_count_comparison, covered_count_difference, coverage_rate_reference, coverage_rate_comparison, coverage_pp_difference]
+  speed_changed_grids:
+    primary_key: [city_id, grid_id, case, entrance_scenario]
+    flag: speed_only_classification_change
+    rule: unchanged distance in [600,800) m; faster speed cannot remove access
+    exported_changed_only: speed_changed_only.parquet and CSV, with original imputation flags and baseline affected counts for every group
+  spatial_group_coverage:
+    primary_key: [city_id, grid_id, experiment_id, entrance_scenario, group_id]
+    policy: baseline area_uniform/include_all; both entrance assumptions; all speeds/cases/groups materialized
+    fields: [denominator_count, covered_count, semantic_covered_count_lower, semantic_covered_count_upper, allocation_covered_count_lower, allocation_covered_count_upper]
+    geometry_join: population_grids using city_id + grid_id
+  sensitivity_summary:
+    primary_key: [city_id, speed_id, case, group_id]
+    envelope: min/max rates and counts over declared entrance, allocation and imputation alternatives
+    interpretation: sensitivity envelope with potentially changing denominators; not a confidence interval or physical-access bound
+comparison_tables:
+  generator: scripts/build_phase1de_report.py; algebra over materialized outputs, no GIS rerouting
+  group_equity_bounds:
+    primary_key: [city_id, speed_id, case, entrance_scenario, allocation, imputation, group_id]
+    bounds: conservative percentage-point group-minus-matched-reference gaps for allocation, semantics and combined uncertainty; same-group reference has exact zero gap when defined
+    qualification: subtraction intervals need not be jointly sharp; not confidence intervals
+  speed_change_bounds:
+    primary_key: [city_id, case, entrance_scenario, allocation, imputation, group_id]
+    bounds: conditional allocation bounds on absolute count and pp gains for the exact unchanged-distance [600,800) m grid set
+    check: affected group counts equal the materialized comparison-minus-reference counts
+  cooling_change_bounds:
+    primary_key: [city_id, speed_id, entrance_scenario, allocation, imputation, group_id]
+    bounds: explicit negative count and pp change-from-A intervals under semantics and combined semantics/allocation; positive loss fields retained alongside
+sensitivities:
+  entrance: [tagged_and_inferred, tagged_only]
+  allocation: [area_uniform, centroid_assignment]
+  imputation: [include_all, exclude_200m_imputed, exclude_either_imputed]
+  unknown_imputation: retained in baseline, excluded by exclusion policies
+allocation_bound_definition:
+  fixed: whole-native-cell-in-city group counts
+  uncertain: each boundary-cell group count can contribute any fraction 0..1 to municipality
+  count_lower: interior lower-served counts
+  count_upper: interior plus boundary upper-served counts
+  rate_lower: interior lower-served counts / (all interior counts + boundary counts not necessarily served)
+  rate_upper: all interior and boundary upper-served counts / (all interior counts + boundary upper-served counts)
+  qualification: conditional on positive group denominator, source counts, retained origins and modeled coverage masks; no sampling or source imputation-error distribution is assumed
+dashboard:
+  root: dashboard/data/phase1de
+  entrypoint: bundle_manifest.json provides portable file hashes, catalogue/provenance filenames and count-field scope
+  provenance: provenance.json is self-contained source/configuration/input metadata; no external report fetch is required to switch experiments
+  catalogue: catalog.json defines default speed, full experiment/group registry, units, assets, city metadata, joins and bounds
+  geometries: accessible_components.geojson, parent_parks_context.geojson, population_grids.geojson, study_areas.geojson
+  tables: complete aggregate JSON plus per-city columnar grid scenarios, speed changes and materialized baseline spatial group counts
+  compact_schema: columns array defines row-array order; grid_index maps to population_grids, experiment_index/group_index map to catalogue registries
+  no_GIS_recomputation: switching speed/case/group uses precomputed distances, flags, counts and geometry joins
+  parent_geometry_rule: whole-park context never receives component cooling values through park_id alone
+provenance:
+  manifests: reports/phase1de/manifest_<run-label>.json
+  source_method: reports/phase1de/methodology_reference.json
+  input_policy: accepted sources unchanged; no PBF read, graph rebuild, origin re-snapping, APUR diagnostics, new large dataset or model training

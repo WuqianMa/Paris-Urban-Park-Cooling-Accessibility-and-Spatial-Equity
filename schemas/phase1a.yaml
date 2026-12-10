@@ -1,0 +1,136 @@
+schema_version: '1.0.0'
+scope: Phase 1A harmonization; no accessibility, canopy percentage or cooling classification
+coordinate_reference_system: EPSG:2154
+geometry_policy: Polygon or MultiPolygon; repair derived copies, preserve every polygon component; never replace source files
+identifiers:
+  study_area_id: '<admin_level>:<authority_code>'
+  park_id: '<provider_id>:<source_entity_id>'
+  part_id: '<park_id>:<normalized_geometry_hash_prefix>:<opening_status>:<fee_status>'
+  grid_id: '<provider_id>:<source_cell_id>'
+  observation_id: '<provider_id>:<native_tile_id>'
+  cross_city_rule: IDs persist across extractions; city IDs describe extraction context, never a new entity identity
+tables:
+  study_areas:
+    geometry: complete municipality or child subdivision
+    primary_key: study_area_id
+    required: [study_area_id, authority_code, name, admin_level, parent_area_id, provider_id, geometry_area_m2, source_geometry_repaired]
+    admin_level_enum: [municipality, subdivision]
+    parent_area_id: nullable string; child-to-municipality relation from boundary provider
+    geometry_area_m2: float64; square metres from projected geometry
+  study_buffers:
+    geometry: complete buffered municipality
+    primary_key: city_id
+    required: [city_id, name, buffer_m, buffer_role]
+    buffer_m: float; projected metres; configuration-controlled
+    buffer_role: preparation_extent_not_accessibility_catchment
+  parks:
+    geometry: union of all polygon parts of one source entity; city copies clipped to preparation buffer
+    primary_key: park_id
+    required: [park_id, provider_id, source_entity_id, names_json, source_city_codes_json, opening_status, fee_status, source_record_count, geometry_area_m2]
+    opening_status_enum: [open, agreement, restricted, closed, planned, mixed, unknown]
+    fee_status_enum: [free, paid, mixed, unknown]
+    geometry_area_m2: float64; square metres of stored geometry
+    sum_source_geometry_area_m2: diagnostic only; not a usable park-area total
+    geometry_overlap_removed_m2: float64; source part sum minus entity union, square metres
+    repeated_total_fields:
+      names: [reported_total_area_ha, reported_open_area_ha]
+      suffixes: [_values_json, _single_value, _conflict]
+      rule: distinct reported values; single value only if consistent; never sum repeated totals
+      unit: hectares; source-reported rather than measured geometry
+    city_fields: [extraction_city_id, full_park_area_m2, city_overlap_area_m2, aoi_overlap_area_m2, crosses_city_boundary, selection_role]
+    selection_role_enum: [intersects_city, surrounding_buffer_only]
+  park_parts:
+    geometry: equivalent source geometry/opening/fee combination; multipart components preserved
+    primary_key: part_id
+    foreign_key: park_id references parks.park_id
+    required: [part_id, park_id, provider_id, opening_status, fee_status, source_record_count, source_record_ids_json, geometry_area_m2, geometry_repaired]
+    overlap_rule: parts can overlap; coverage must use union, never sum part areas
+  park_lineage:
+    geometry: none; references park_parts
+    primary_key: record_instance_id
+    required: [record_instance_id, source_record_id, source_entity_id, park_id, part_id, source_record_id_duplicated, source_attributes_json]
+    source_attributes_json: all original attributes retained, including dates, original opening/fee codes and reported part area
+    duplicate_rule: source identifiers may repeat; unique instance IDs retain every usable source record
+  park_coverage:
+    geometry: union of eligible parts intersected with municipality
+    primary_key: [city_id, coverage_role]
+    required: [city_id, coverage_role, union_area_m2, overlap_excess_from_parts_m2, aggregation_rule]
+    coverage_role_enum: [inventory_all_statuses, source_open_status_only, source_open_and_free_only]
+    aggregation_rule: geometric_union; roles overlap and must never be added together
+    interpretation: source access codes, not a current field audit or cooling evidence
+  population_grids:
+    geometry: original native source cell; never reconstructed as axis-aligned squares
+    primary_key: grid_id
+    required: [grid_id, provider_id, source_cell_id, parent_cell_id, source_city_codes, observation_year, population, households, poor_households, income_level_sum, imputed_200m, imputed_1km, numeric_invalid_flag]
+    population: float64; persons, original fiscal full-cell count, possibly fractional/imputed
+    households: float64; original full-cell household count
+    poor_households: float64; poor households, denominator households
+    income_level_sum: float64; source sum of living-standard values; not median income
+    age_fields: [age_0_3, age_4_5, age_6_10, age_11_17, age_18_24, age_25_39, age_40_54, age_55_64, age_65_79, age_80_plus, age_unknown]
+    age_unit: persons, full source cell; preserved without rounding
+    imputed_200m: nullable boolean; original 0/1 decoded explicitly, other codes unknown and flagged
+    imputed_1km: nullable boolean; same decoding
+    flags: [imputed_200m_invalid_flag, imputed_1km_invalid_flag, numeric_invalid_flag, poverty_count_exceeds_denominator, age_sum_minus_population]
+    original_fields: all 34 original non-geometric attributes retained as src__<source_field>
+    native_grid_side_m: provider-declared nominal side; not assumed from geometry bounds
+    population_scope: fiscal_population
+    poverty_denominator: households
+  population_city_intersections:
+    geometry: native cell intersected with municipality; positive-area polygons only
+    primary_key: [extraction_city_id, grid_id]
+    required: [grid_id, extraction_city_id, intersection_area_m2, full_cell_area_m2, cell_fraction_in_city, allocation_rule, counts_apply_to]
+    cell_fraction_in_city: float64 in [0,1]; geometric area fraction only
+    allocation_rule: fraction_only_counts_unallocated
+    counts_apply_to: original_full_source_cell_not_fragment
+    rule: all count fields remain full-cell values; do not sum overlapping city or buffer extracts; do not multiply counts by fractions without a separately authorized allocation assumption
+    boundary_denominators: no official municipal population estimate is produced; later totals must state fiscal scope, imputation, allocation and missing-cell treatment
+  vegetation_observations:
+    geometry: native raster tile footprint, possibly extending beyond extraction buffer
+    primary_key: observation_id
+    required: [observation_id, provider_id, observation_year, source_path, source_sha256, source_mask_path, source_mask_recovered, height_path, labels_path, flags_path, resolution_m, width, height, pixel_count, canopy_percentage_permitted]
+    counts: every flag has a <flag_name_lowercase>_count column; counts describe full tiles, not municipalities
+    canopy_percentage_permitted: false
+raster_contract:
+  resolution_m: 1
+  alignment: source transform, dimensions and CRS preserved exactly
+  height:
+    file_suffix: _height.tif
+    bands: 1
+    dtype: float32
+    unit: metres
+    nodata: NaN
+    rule: source NoData, raw zero background, unsupported encoding and invalid values have unknown height
+  labels:
+    file_suffix: _labels.tif
+    dtype: uint8
+    bands:
+      '1': 'ownership: 0 unknown, 1 private, 2 public'
+      '2': 'encoding_class: 0 unknown/background, 1 private, 2 public, 3 outside MGP with ownership unknown'
+    rule: unknown/background/source-NoData are distinguished using quality flags, not this band alone
+  flags:
+    file_suffix: _flags.tif
+    dtype: uint16
+    nodata: none; zero means no listed warning, not zero vegetation
+    bits:
+      '1': AMBIGUOUS_ZERO_WITHOUT_MASK
+      '2': SOURCE_NODATA
+      '4': OUTSIDE_SOURCE_FOOTPRINT
+      '8': VALID_NUMERIC_ZERO_BACKGROUND
+      '16': NONFINITE
+      '32': ZERO_DECODED_HEIGHT_UNVERIFIED
+      '64': UNRECOGNIZED_ENCODING
+      '128': NEGATIVE_RAW_VALUE
+      '256': SOURCE_MASK_SNAPSHOT_CONFLICT
+  decoding:
+    private: '0 < raw < 100: height = raw, ownership private'
+    public: '100 <= raw < 200: height = raw - 100, ownership public'
+    outside_mgp: '1000 <= raw < 1100: height = raw - 1000, ownership unknown'
+    limitations: conservative supported ranges; other service codes remain flagged, never modulo-decoded; encoded zero heights flagged
+    source_valid_zero: recorded separately, unknown canopy height and ownership; never used as confirmed vegetation absence
+    source_invalid: unknown vegetation inside footprint; excluded nonvegetation versus unobserved cannot be determined
+provenance:
+  raw: immutable source files with SHA-256, URL and retrieval records
+  run_manifest: reports/phase1a/run_manifest.json
+  observed_field_types_and_null_counts: reports/phase1a/harmonized_schema.json
+  outputs: GeoParquet global tables; per-city GeoPackage vectors and tile indexes; shared GeoTIFFs
+  cache: configuration, registry, code, input SHA-256 and verified output SHA-256

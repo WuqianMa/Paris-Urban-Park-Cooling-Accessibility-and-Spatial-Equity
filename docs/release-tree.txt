@@ -1,0 +1,134 @@
+.
+├── .gitattributes
+├── .github/
+│   └── workflows/
+│       └── release-checks.yml
+├── .gitignore
+├── LICENSE
+├── README.md
+├── config/
+│   ├── cities.yaml
+│   ├── dataset_metadata.yaml
+│   ├── park_size.yaml
+│   ├── phase1a.yaml
+│   ├── phase1bc.yaml
+│   ├── phase1de.yaml
+│   ├── policy_parameters.yaml
+│   ├── release_provenance.json
+│   ├── source_licences.json
+│   ├── source_snapshot.json
+│   └── sources.yaml
+├── dashboard/
+│   ├── app/
+│   │   ├── app.mjs
+│   │   ├── index.html
+│   │   ├── model.mjs
+│   │   ├── model.test.mjs
+│   │   ├── research-model.mjs
+│   │   ├── research-model.test.mjs
+│   │   ├── research.css
+│   │   ├── research.mjs
+│   │   └── styles.css
+│   └── data/
+│       ├── park_size/
+│       │   ├── 75056_grid_scenarios.json
+│       │   ├── 75056_group_coverage.json
+│       │   ├── 75056_size_differences.json
+│       │   ├── 94016_grid_scenarios.json
+│       │   ├── 94016_group_coverage.json
+│       │   ├── 94016_size_differences.json
+│       │   ├── 94076_grid_scenarios.json
+│       │   ├── 94076_group_coverage.json
+│       │   ├── 94076_size_differences.json
+│       │   ├── accessible_components.geojson
+│       │   ├── bundle_manifest.json
+│       │   ├── catalog.json
+│       │   ├── focus_contribution_grids.json
+│       │   ├── focus_contributions.json
+│       │   ├── population_grids.geojson
+│       │   ├── provenance.json
+│       │   ├── sensitivity_summary.json
+│       │   ├── source_licences.json
+│       │   ├── speed_differences.json
+│       │   └── study_areas.geojson
+│       └── reference/
+│           └── initial_components.geojson
+├── docs/
+│   ├── adding-cities.md
+│   ├── data-assets.json
+│   ├── methods.md
+│   ├── redistribution.md
+│   ├── release-audit.json
+│   ├── release-tree.txt
+│   ├── reproduction.md
+│   └── validation.md
+├── licenses/
+│   ├── Licence-Ouverte-2.0.md
+│   ├── ODbL-1.0.txt
+│   └── README.md
+├── pyproject.toml
+├── requirements.lock
+├── schemas/
+│   ├── park_size.yaml
+│   ├── phase1a.yaml
+│   ├── phase1bc.yaml
+│   └── phase1de.yaml
+├── scripts/
+│   ├── acquire.py
+│   ├── acquire_core.py
+│   ├── acquire_metadata.py
+│   ├── acquire_vegetation.py
+│   ├── build_dashboard.py
+│   ├── check_dashboard.py
+│   ├── dashboard_research_context.py
+│   ├── recover_apur_masks.py
+│   ├── reproduce.py
+│   ├── run_park_size.py
+│   ├── run_phase1a.py
+│   ├── run_phase1bc.py
+│   ├── run_phase1de.py
+│   ├── unpack_filosofi.py
+│   └── verify_phase1a_rasters.py
+├── src/
+│   ├── park_analysis/
+│   │   ├── __init__.py
+│   │   ├── accessibility.py
+│   │   ├── characterization.py
+│   │   ├── osm_source.py
+│   │   ├── pipeline.py
+│   │   ├── reporting.py
+│   │   ├── verification.py
+│   │   └── walking.py
+│   ├── park_equity/
+│   │   ├── __init__.py
+│   │   ├── components.py
+│   │   ├── experiments.py
+│   │   ├── export.py
+│   │   ├── pipeline.py
+│   │   ├── reporting.py
+│   │   ├── routing.py
+│   │   └── validation.py
+│   ├── park_harmonizer/
+│   │   ├── __init__.py
+│   │   ├── common.py
+│   │   ├── inspection_maps.py
+│   │   ├── pipeline.py
+│   │   ├── providers.py
+│   │   ├── runtime.py
+│   │   ├── validation.py
+│   │   ├── vectors.py
+│   │   └── vegetation.py
+│   └── park_size/
+│       ├── __init__.py
+│       ├── comparison.py
+│       ├── components.py
+│       ├── export.py
+│       ├── pipeline.py
+│       └── routing.py
+└── tests/
+    ├── test_analysis.py
+    ├── test_dashboard_wrapper.py
+    ├── test_equity.py
+    ├── test_harmonization.py
+    ├── test_park_size.py
+    └── test_release_acquisition.py

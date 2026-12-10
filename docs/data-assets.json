@@ -1,0 +1,299 @@
+{
+  "scope": "Every retained final dashboard data asset. Metadata and manifests inherit the database notice; individual source terms remain applicable.",
+  "assets": [
+    {
+      "path": "dashboard/data/park_size/75056_grid_scenarios.json",
+      "bytes": 7952204,
+      "sha256": "9be4cb069a848dd8a876294617a76cfeadef1f810ac97ab75645b830caeba0e8",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/75056_group_coverage.json",
+      "bytes": 1632040,
+      "sha256": "bee44eb9abab6cd8861106336111df2475fadc1c6272cc3371cb6e86ce9703cf",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/75056_size_differences.json",
+      "bytes": 408004,
+      "sha256": "7c38e1e1500d7853e4fc8f453cedfbafd80d3b5401f8830966e6ecf9ee252175",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/94016_grid_scenarios.json",
+      "bytes": 318608,
+      "sha256": "911207a834c97ff87379fd20940e0a1293b64291d08db91c7a6eff6de2fa2a95",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/94016_group_coverage.json",
+      "bytes": 1518791,
+      "sha256": "6aaee4609d84235cd53ea9a4f2eb54259a41cb7efb96b3982727303210764618",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/94016_size_differences.json",
+      "bytes": 379534,
+      "sha256": "e056c419c46cac7013306e8c82aa6ff4414172b86b5d9a248a0c57865ef8f747",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/94076_grid_scenarios.json",
+      "bytes": 568462,
+      "sha256": "d8e2288fb99bd2589e03502d00d2053a329f231384a530e9250cebea6a6d767a",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/94076_group_coverage.json",
+      "bytes": 1546861,
+      "sha256": "384efb46d1844d27256df5fd1cdb394883e8c0a62d2781b3b48f1ef62d1d2178",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/94076_size_differences.json",
+      "bytes": 387137,
+      "sha256": "ce80e7f84793cd5b299615beefdc5288f21d8cbfeb5642ff5d9a5e8c672f4787",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/accessible_components.geojson",
+      "bytes": 8117613,
+      "sha256": "af15997aba18bed6c1df0fe2a36055fec02890ce22087c10c886b22dd02c5265",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/bundle_manifest.json",
+      "bytes": 2901,
+      "sha256": "af5d980ecfed6f828c7c7027da0989b152fb8f3a214e981abd5708fb3d87e389",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/catalog.json",
+      "bytes": 75058,
+      "sha256": "d1f0eaaf376afadb4f5e51805106b9fbad4a66ab7094776c5224f2afdbe8c338",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/focus_contribution_grids.json",
+      "bytes": 128014,
+      "sha256": "ae58c335944c03314ea67e9773b89bc5a199af87dc163ffd251b0211abd31489",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/focus_contributions.json",
+      "bytes": 251475,
+      "sha256": "2a114acef9201635192ecedb5a82779b4cac690ed52cb7e07c5e1ef4dde7b976",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/population_grids.geojson",
+      "bytes": 5263841,
+      "sha256": "f437ba0b73804528f5af1236401e22583cde8be6f2920474ad2ea5e8a9317944",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/provenance.json",
+      "bytes": 48848,
+      "sha256": "8a8173f8f9cba021e59b53c6cf3bb370c5ae106e19f248eb1b653a52a5d5a977",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/sensitivity_summary.json",
+      "bytes": 139378,
+      "sha256": "0beb94e95bd86994b0baeee94ead0c33fe5ea7f057e19ad252240d6fb7588722",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/source_licences.json",
+      "bytes": 6307,
+      "sha256": "47ea310e9982f905896880ecb38b2542a591a89f5a909cc0a455e6d430369ebe",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/speed_differences.json",
+      "bytes": 970144,
+      "sha256": "ba62e6c6cb81d26d3c455151588fca0a9e6fef01dbdf757fe0caa05d24c574d6",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/park_size/study_areas.geojson",
+      "bytes": 228067,
+      "sha256": "18293243a4c5720ffa628614b02e290ab40d56e786fb495cecc2943c1371ae4d",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Final catalogue/experiment asset; see config/source_licences.json"
+    },
+    {
+      "path": "dashboard/data/reference/initial_components.geojson",
+      "bytes": 2329021,
+      "sha256": "65d4de0d01fbb1a63691bc046acc897d1bc19e38b45f16f0be189b591f581413",
+      "licence_scope": "ODbL-1.0 adapted database; original source content licences/notices retained",
+      "sources": [
+        "IGN",
+        "IPR",
+        "APUR",
+        "INSEE",
+        "OSM/Geofabrik"
+      ],
+      "notes": "Fixed initial geometry-audit input"
+    }
+  ]
+}

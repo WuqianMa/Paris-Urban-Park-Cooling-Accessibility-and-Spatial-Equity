@@ -1,0 +1,60 @@
+schema_version: '2.0.0'
+source: config/park_size.yaml
+catalogue: dashboard/data/park_size/catalog.json
+registry: config/cities.yaml
+core_experiment_key: [area_id, speed_id, case]
+core_experiments_per_city: 12
+exploratory_experiments_per_city: 4
+minimum_area:
+  none: {minimum_m2: 0, rule: positive-area source-open/free accessible connected component}
+  ha1: {minimum_m2: 10000, comparator: greater_than_or_equal, basis: exact accessible connected component}
+case:
+  A: all eligible destinations
+  B: high_coverage_lower strictly greater than 0.5
+  C: high_coverage_upper strictly greater than 0.5
+  X: separately labelled exploratory unvalidated NoData and valid-zero background as nonvegetation
+geometry:
+  display_crs: EPSG:4326
+  measurement_crs: EPSG:2154
+  parks_join: destination_id
+  park_statistics_scope: exact accessible component; parent_* attributes refer to whole source park
+  grid_join: global grid_index; grid_feature_id is city_id + ':' + grid_id
+population:
+  raw_fields: native whole-cell fiscal counts, never sum over clipped fragments
+  allocated_fields: area_uniform_<group field> or centroid_assignment_<group field>
+  age_denominator: persons in the same native age band
+  poverty_denominator: poor households; compare with all households, never persons
+  unknown_or_zero_denominator: JSON null rate, not zero percent
+  flags: [imputed_200m, imputed_1km]
+  policy_sensitivity: [include_all, exclude_200m_imputed, exclude_either_imputed]
+columnar_files:
+  contract: columns names in order; each rows entry has identical width; nullable values are JSON null
+  scenario_key: [grid_index, experiment_id, entrance_scenario]
+  aggregate_key: [city_id, area_id, speed_id, case, entrance_scenario, allocation, imputation, group_id]
+  distance_m: speed-independent shortest route on accepted weighted directed topology plus accepted connectors
+  served: strictly distance_m < speed_kmh * 1000 / 60 * 10
+  access_status: [served, not_within_threshold, origin_unattached, no_mapped_route_to_target]
+uncertainty:
+  semantic: B..C under identical other controls; high vegetation proxy, not measured cooling
+  allocation: conditional identification bounds with fixed fragment origins and published source counts
+  combined: semantic and allocation uncertainty together
+  sensitivities: entrance evidence, allocation and imputation alternatives; not confidence intervals
+size_differences:
+  direction: no minimum minus one hectare, holding other controls fixed
+  scope: every group, speed, case and sensitivity
+  conditional_bounds: size_gain_allocation_* uses exact size-gained grid mask
+  semantic_caution: B and C size effects are effects of different target sets, not automatically ordered effect bounds
+focus_contributions:
+  scope: configured focus city, both speeds, all cases and both entrance variants; area_uniform and include_all
+  overlapping_newly_served_count: gained-grid group counts reachable from this smaller destination; NOT additive across parks
+  nearest_destination_credit_count: deterministic nearest accepted entrance assigns each gained grid to exactly one component; additive within fixed experiment
+  sole_small_destination_count: gained-grid counts with exactly one reachable smaller destination; modeled removal effect given all other targets fixed
+  membership: focus_contribution_grids.json enumerates every reachable component for each gained grid
+synchronization:
+  workflow: acquire and validate through harmonization, accessibility, equity, size pipeline; run dashboard build; catalogue synchronization is automatic
+  new_city: register in config/cities.yaml; never edit frontend city lists or analytical constants
+  failure_rule: missing processed grids or municipal boundary fails export
+preserved_outputs:
+  - reports/phase1de
+  - data/harmonized/phase1de
+  - dashboard/data/phase1de

@@ -1,0 +1,968 @@
+{
+  "sources_and_method": {
+    "schema_version": "1.0.0",
+    "source_metadata": {
+      "administrative": {
+        "publisher": "IGN",
+        "source_url": "https://geoservices.ign.fr/adminexpress",
+        "files": [
+          "data/raw/admin/communes_2026.geojson"
+        ],
+        "observation_year": "2026 administrative geography; population attribute has its own census date",
+        "version": "ADMINEXPRESS-COG.2026 WFS layer",
+        "license": "Licence Ouverte 2.0 (IGN ADMIN EXPRESS); preserve IGN attribution",
+        "crs": "EPSG:4326 export; inspected in EPSG:2154",
+        "spatial_resolution": "Administrative boundary vector, not a gridded measurement",
+        "coverage": "Three configured municipalities; official WFS subset avoids national bulk",
+        "geometry_type": "MultiPolygon",
+        "missing_value_semantics": "Nullable schema attributes; null/empty geometry and code checks recorded",
+        "quality_limitations": "WFS snapshot must be retained for reproducibility; boundary date differs from 2021 socioeconomic/height data"
+      },
+      "arrondissements": {
+        "publisher": "IGN",
+        "source_url": "https://data.geopf.fr/wfs/ows",
+        "files": [
+          "data/raw/admin/municipal_arrondissements_2026.geojson"
+        ],
+        "observation_year": "2026",
+        "version": "ADMINEXPRESS-COG.2026 arrondissement_municipal",
+        "license": "Licence Ouverte 2.0 (IGN ADMIN EXPRESS)",
+        "crs": "EPSG:4326",
+        "spatial_resolution": "Municipal arrondissement polygons",
+        "coverage": "Paris, 20 arrondissements 75101–75120; parent 75056",
+        "geometry_type": "MultiPolygon",
+        "missing_value_semantics": "Nullable WFS schema; all 20 expected codes verified",
+        "quality_limitations": "Municipal arrondissements are distinct from departmental arrondissements and Paris Centre governance grouping"
+      },
+      "parks": {
+        "publisher": "Institut Paris Region; official Île-de-France open-data portal",
+        "source_url": "https://data.iledefrance.fr/explore/dataset/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/",
+        "files": [
+          "data/raw/parks/ipr_regional.geojson"
+        ],
+        "observation_year": "BEV2024 label; portal says surveys 2023–2024, linked metadata says late 2023–2025; per-record dateinfo varies",
+        "version": "Full regional export retrieved 2026-12-10; portal modified 2026-12-07; version conflict recorded",
+        "license": "Licence Ouverte 2.0 (Etalab), explicitly in preserved portal metadata",
+        "crs": "EPSG:4326 export; source documentation EPSG:2154",
+        "spatial_resolution": "Surveyed polygon geometry, not pixel resolution",
+        "coverage": "Île-de-France, spatially verified for all initial cities; completeness not demonstrated",
+        "geometry_type": "Polygon / MultiPolygon, with some null geometry records",
+        "missing_value_semantics": "Null strings and geometry; 1111 unknown year, 9999 project, 0 closed for dateouvert; statuses 1/2/3/4/9 distinct",
+        "quality_limitations": "Multipart rows repeat park totals; mixed public-access/fee statuses; Paris uses arrondissement and some legacy codes; linked original ArcGIS layer errors; portal/PDF counts and version text conflict"
+      },
+      "vegetation": {
+        "publisher": "APUR / IGN",
+        "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer",
+        "files_glob": "data/raw/vegetation/**/*.tif",
+        "observation_year": "2021 IGN aerial acquisitions",
+        "version": "HAUTEUR_VEGETATION_2021 numeric ImageServer, metadata currentVersion 10.91 (software version, not observation year)",
+        "license": "ODbL, APUR landing page links APUR ODbL summary; attribution APUR, IGN",
+        "crs": "EPSG:2154 (ArcGIS wkid 102110 alias)",
+        "spatial_resolution": "Actual 1 m pixels; landing page's 50 cm claim does not describe the acquired service",
+        "coverage": "Initial municipalities plus 1000 m buffer, 61 deduplicated native-resolution tiles; tile coverage verified geometrically",
+        "geometry_type": "Raster, one band, Float32, nearest-neighbor and rasterFunction None",
+        "missing_value_semantics": "TIFF nodata tag absent; all-valid export mask; source identify at TIFF zero says NoData. Positive sample matches original service. Do not equate TIFF zero with measured zero height.",
+        "encoding": "Source documentation says private height=value; public height=value−100; outside MGP height=value−1000. No decoding applied to raw files; unrelated high codes are not guessed.",
+        "quality_limitations": "Source-background vs missing coverage needs clarification before canopy denominators; raw maximum is encoded not height; per-pixel height accuracy unvalidated; source vintage 2021; landing/service metadata conflict"
+      },
+      "osm": {
+        "publisher": "OpenStreetMap contributors; regional extract by Geofabrik",
+        "source_url": "https://download.geofabrik.de/europe/france/ile-de-france.html",
+        "files": [
+          "data/raw/osm/ile-de-france-261208.osm.pbf",
+          "data/raw/osm/ile-de-france-261208.osm.pbf.md5",
+          "data/raw/osm/ile-de-france.geojson"
+        ],
+        "observation_year": "2026 snapshot; exact timestamp in PBF header",
+        "version": "Dated Geofabrik snapshot 261208, not mutable latest",
+        "license": "Open Database Licence 1.0; © OpenStreetMap contributors; Geofabrik extracts omit user metadata",
+        "crs": "EPSG:4326 (WGS84 OSM coordinates)",
+        "spatial_resolution": "Irregular vector topology and tagged features",
+        "coverage": "Île-de-France; region polygon containment and local highway-vertex tests in each city",
+        "geometry_type": "Nodes / ways / relations (PBF primitives)",
+        "missing_value_semantics": "Missing tags are unspecified, not false; absent paths/entrances are not proof of no access",
+        "quality_limitations": "Requires later pedestrian profile, access/barrier/entrance and connectivity checks; no routable graph claimed; source date differs from 2021 layers"
+      },
+      "filosofi": {
+        "publisher": "INSEE",
+        "source_url": "https://www.insee.fr/fr/statistiques/8735162",
+        "files": [
+          "data/raw/filosofi/Filosofi2021_carreaux_200m_gpkg.zip"
+        ],
+        "observation_year": "2021 income and fiscal-household data; COG 2021 code field",
+        "version": "Published 2026-02-12; 200 m grid including imputed data, 34 attributes",
+        "license": "Licence Ouverte 2.0, confirmed on corresponding official data.gouv.fr catalogue entry; INSEE source attributed",
+        "license_evidence_url": "https://www.data.gouv.fr/datasets/revenus-pauvrete-et-niveau-de-vie-donnees-carroyees-2019-et-2021-dispositif-fichier-localise-social-et-fiscal-filosofi",
+        "crs": "EPSG:2154 for acquired mainland GeoPackage, verified from file",
+        "spatial_resolution": "200 m native grid; projected cells are not axis-aligned 200 m squares in Lambert-93",
+        "coverage": "ZIP contains mainland, Martinique, Réunion; only mainland member extracted once for indexed reads",
+        "geometry_type": "Polygon",
+        "missing_value_semantics": "i_est_200=1 marks imputed cell, 0 not imputed; i_est_1km flags parent; absent grid cells need not be zero population",
+        "quality_limitations": "Fiscal coverage not all residents; household poverty counts not poor persons; income sum not median; municipal-crossing cells; Paris arrondissement codes; 2021 vs current geography; no race, vehicle availability or observed travel"
+      },
+      "cooling_reference": {
+        "publisher": "Ville de Paris, Direction de la Transition Écologique et du Climat; APUR classification",
+        "source_url": "https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-espaces-verts-frais/",
+        "files": [
+          "data/raw/cooling/paris_reference.geojson"
+        ],
+        "observation_year": "Mixed dynamic opening data and 2024 canopy fields; historical classification described in metadata",
+        "version": "Official full export; metadata modified 2026-12-04",
+        "license": "Open Database Licence (ODbL), explicit in preserved API metadata",
+        "crs": "EPSG:4326 export",
+        "spatial_resolution": "Individual green-space polygons; includes non-park categories",
+        "coverage": "Paris reference only; 984 records, 979 geometrically intersect Paris; no Cachan/Villejuif coverage",
+        "geometry_type": "Polygon / MultiPolygon",
+        "missing_value_semantics": "Nullable hours/status/canopy attributes; unknown schedule is not open/closed; duplicated identifiers not unique park rows",
+        "quality_limitations": "Shade/canopy classification, not observed thermal validation; repeated IDs and sites outside exact municipal polygon; temporally mismatched 2024 canopy versus 2021 APUR"
+      }
+    },
+    "speed_reference": {
+      "source_url": "https://www.institutparisregion.fr/fileadmin/DataStorage/SavoirFaire/NosTravaux/planification/idf2040/carteevtsdrife/OffreCarenceEV2026_Note_V2-.pdf",
+      "physical_page": 2
+    },
+    "data_license": "ODbL-1.0 for the combined adapted database; original source rights and attribution remain applicable",
+    "attribution": "© IGN; L’Institut Paris Region; APUR; INSEE; © OpenStreetMap contributors / Geofabrik. See docs/redistribution.md.",
+    "observation_note": "2021 vegetation and fiscal grids, 2023–2025 mixed park attributes, 2026 boundaries and OSM; proxy and modeled accessibility, not observed cooling.",
+    "input_fingerprints": {
+      "data/harmonized/phase1c/eligible_destinations.parquet": {
+        "bytes": 1541300,
+        "sha256": "c9057366f077f28cfda17cadd8694aa03e164c3cf532dde1afb641c109778d76"
+      },
+      "data/harmonized/phase1b/park_characterization.parquet": {
+        "bytes": 1895773,
+        "sha256": "892b070421ee5ae30dd602e8ba27c3d02f06b4e029242a42613af8b3731338e0"
+      },
+      "data/harmonized/phase1a/global/vegetation_observations.parquet": {
+        "bytes": 36944,
+        "sha256": "a771d0a80cfeb24dadd7459cf00d13e570ae6a54d1a520a5d320977f484406f3"
+      },
+      "data/harmonized/phase1a/vegetation/x002_y011_height.tif": {
+        "bytes": 7781525,
+        "sha256": "8868096a5379051105f6a1339dec910373a245a910b6431f049d30dd9b0122a5"
+      },
+      "data/harmonized/phase1a/vegetation/x002_y012_height.tif": {
+        "bytes": 6526783,
+        "sha256": "b1926f915088b8e085f00569cb0b4b0ddb127094b7e042d0a2a63ac862a3c36e"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y010_height.tif": {
+        "bytes": 5017999,
+        "sha256": "b31517af0c9d836a186777e35f2386c126656d57ca5da8343fb19dde1670dedd"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y011_height.tif": {
+        "bytes": 6508431,
+        "sha256": "ae0762148a8ddcb0bf20b08e52a9179821a8c8ed6e5d7f92c6980f3f2d7d8a4c"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y012_height.tif": {
+        "bytes": 5959499,
+        "sha256": "b27b2b8b96522f7769b77e5c89884c1b79d808c38d666fa1ea9ada4889b04cb8"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y013_height.tif": {
+        "bytes": 3986067,
+        "sha256": "1c4faecca06ffdec06743927c900d5d8a661753b859808ff80efe1f0e53b2292"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y009_height.tif": {
+        "bytes": 5428057,
+        "sha256": "4372eca1e331aa2de4709a03cffd590478e47d817c83b379f5ae707017e5be39"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y010_height.tif": {
+        "bytes": 3088313,
+        "sha256": "fdbaded9bc918faf3b557623e3a19e80a3a2730a27471325ed938b613134b58e"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y011_height.tif": {
+        "bytes": 7000041,
+        "sha256": "54046f6caf1dd49863ab73ba6514b04326736c74f161c0f80fadcb47a05b5cea"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y012_height.tif": {
+        "bytes": 9710321,
+        "sha256": "b31bab7597709da6af44a147747eedf32eecccf9a8ab62c51c9f22b2400d4e5f"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y013_height.tif": {
+        "bytes": 3450115,
+        "sha256": "41a046d81c99562740f6f49cf2d355d3dc0798e7323e3aafb37ed3c7eec4072e"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y009_height.tif": {
+        "bytes": 5051881,
+        "sha256": "94982cfba7ea2236ff89b8f89d1d66d571084abd92f6d3429cc7f128844d79b4"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y010_height.tif": {
+        "bytes": 3387883,
+        "sha256": "0ee65b39104efc1d7c356ffd625d6b1f39151292b0e403e68b89f560ef0a4528"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y011_height.tif": {
+        "bytes": 2631693,
+        "sha256": "e1c240845c7ef94ffbd27d24ea372f2af2020924650ccedd531b4e1249c9c1e1"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y012_height.tif": {
+        "bytes": 3538235,
+        "sha256": "94f61c14c4ac083c8973a627e44d233dd426f59b3ca9721abf5c94e94a743ffa"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y013_height.tif": {
+        "bytes": 3713851,
+        "sha256": "471a4ac954b626a53cda325722a4a316b0020e1e6c24f0504dec216c77c7103b"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y014_height.tif": {
+        "bytes": 3463211,
+        "sha256": "6a278dc680f6c50f14cdd565758696f4c7f8b7c24a84332e464481778797084c"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y007_height.tif": {
+        "bytes": 6992105,
+        "sha256": "38ef306180dfc1eb68c68c45be3fb127a15e4cc0361c62684ea880b1d88652f3"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y008_height.tif": {
+        "bytes": 5241325,
+        "sha256": "7a3673dff8f6cdb0030768c0e247629c266f77d689179dbec3966f51538d55fc"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y009_height.tif": {
+        "bytes": 4190357,
+        "sha256": "72ccc4c5c34ba28848507849c6eee2046afd38db7ab9e67e98ef71f8422245ed"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y010_height.tif": {
+        "bytes": 2999333,
+        "sha256": "425e6632433a87ba7067db5eca6bd2f1e0678b2ad00f0185b890f3fa678e30c4"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y011_height.tif": {
+        "bytes": 3137349,
+        "sha256": "b719771972796064d356fadbb3a1a45ab358f4a8f570536af5e93585a0402337"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y012_height.tif": {
+        "bytes": 2404379,
+        "sha256": "c5ce37c6d3663cfe75ff070cdfcd09674a6e0ee94bd73895e6a277cf5e589ac6"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y013_height.tif": {
+        "bytes": 2286835,
+        "sha256": "cc4479d695446e1c33781b853a2485db9a500564aec680a447a07210937b6b73"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y014_height.tif": {
+        "bytes": 2897363,
+        "sha256": "e747892dc4e64bac0ecaca216586acbf46e9be0c0776f46b780da3b02aa6d1a3"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y007_height.tif": {
+        "bytes": 6227593,
+        "sha256": "000506aba0ebf07c2adbad0f3c6c393649785b73c8ea988cac8ef223caa0072c"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y008_height.tif": {
+        "bytes": 5903303,
+        "sha256": "05334f3df68b8356c4aa3e34292ef48372a06fffc3fd65f50f21108de46c0fcf"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y009_height.tif": {
+        "bytes": 4538841,
+        "sha256": "054e21f2ba402fd34a27ae11591f9a321876f95835f321cb14f52c07e26de402"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y010_height.tif": {
+        "bytes": 3632831,
+        "sha256": "d997bbbe5128acebc836ad45d554ad88a4f1769bee0b92943439ff16fdd75364"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y011_height.tif": {
+        "bytes": 2096449,
+        "sha256": "516ce543ebcd0f04747afc9cd29c1edbc282242d922f7ac39c654e3be0c62223"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y012_height.tif": {
+        "bytes": 1114811,
+        "sha256": "5c5b60ddc75e943f3e0d9854966ff9ec3eed14d1a3d673ed4ffc60db38e4285f"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y013_height.tif": {
+        "bytes": 2150177,
+        "sha256": "440a3ce9f727b161d39be0755dc5ac48b974c5cef7f80afed363a1f6292482cb"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y014_height.tif": {
+        "bytes": 3095465,
+        "sha256": "dd7876a58708900c1971e184373ede2a218942019090b62dc9614b6a2af3a34a"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y007_height.tif": {
+        "bytes": 5983785,
+        "sha256": "d368617050e96aebe8e3012d11ac95f9bc1a3aa8df7c07f26471683b138c5c87"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y008_height.tif": {
+        "bytes": 5150977,
+        "sha256": "aee8dede8b578a10aac609d196e18c519219ed5a440854780ff1b92a23f83856"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y009_height.tif": {
+        "bytes": 4169327,
+        "sha256": "d045cd510e3b246d5c31cb62d9794ee8bbbd9e1d8913742f129f984938cbaffc"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y010_height.tif": {
+        "bytes": 2904649,
+        "sha256": "9c646626c4cd283d4215f9c2efa22fc486b985edc9c1205cfc1b4a7892472d2b"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y011_height.tif": {
+        "bytes": 2264249,
+        "sha256": "91841e6b37f33976345a3c1b4f098950278ad87776d7c59deb70c6a7cb65f388"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y012_height.tif": {
+        "bytes": 2212621,
+        "sha256": "653aa2bbd9de401d6b035fe1e103e3c4a666e8ca5ea8ba711304b90af898cc15"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y013_height.tif": {
+        "bytes": 2532837,
+        "sha256": "08d4ce2a2622cd6d67e47448a0ddd4792fbffabf46d4de0bd76739c17aefa061"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y014_height.tif": {
+        "bytes": 2836145,
+        "sha256": "a3111b2e3e3975e42c2438dbfae10b8bffd5a4202662cf275951a96241eb415f"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y007_height.tif": {
+        "bytes": 5697957,
+        "sha256": "eecdb0735b573e54f1c2eebf9a353cf06cebb18ec63690a8408268a582888a76"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y008_height.tif": {
+        "bytes": 4974537,
+        "sha256": "c8a16a809efa8e31abbceb45c31efc5b94d170831ccf1f23334e6eb0fdf6d07e"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y009_height.tif": {
+        "bytes": 2751499,
+        "sha256": "1c17e468704fa57b29cf82d48ee559b4924f0f769096feba0121c5e1aebe6367"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y010_height.tif": {
+        "bytes": 3450149,
+        "sha256": "841729a2e45e38ac4df9682a80f93b98c134962738b7828e8c471f3bb83c4128"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y011_height.tif": {
+        "bytes": 3378503,
+        "sha256": "de67b71193a027fc76be078bf9af50c61a04bb94c11ef3569564e16c52ccf39a"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y012_height.tif": {
+        "bytes": 3731269,
+        "sha256": "0aa65075a48476877b097b0140dd3b89c2ffee442ff05200043206c972e54f2c"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y013_height.tif": {
+        "bytes": 4010001,
+        "sha256": "0c77a1c267c0ae1296a8856a084e354530a2095e92ffa5f54a3874fb0b8a07e9"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y014_height.tif": {
+        "bytes": 3725555,
+        "sha256": "3255e219b8a5213bf32aab9a1b04266c1dba93315c3c41f7116c83a64baadf3c"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y009_height.tif": {
+        "bytes": 5328539,
+        "sha256": "5a5c20fb6f02738296493a78df146788fff93d93a4c5a9004fbea8ccb0c2e439"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y010_height.tif": {
+        "bytes": 9191265,
+        "sha256": "3af460d87e5403c297c2c5372dbf4cfefd0a8771e6c2f21536768055ebb21ca0"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y011_height.tif": {
+        "bytes": 3340171,
+        "sha256": "5edb1d736021bb50f12adca7f914893291905d6ea6278b99bc07e2835b59dfb2"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y012_height.tif": {
+        "bytes": 4553647,
+        "sha256": "f93919595c5948d0cad7416d27ddfdf167fbadf1443bb13012a914c2a53f4fb5"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y013_height.tif": {
+        "bytes": 4748415,
+        "sha256": "88cf48e0c5c30a19a851b1f6d3262b9fe39ea7143157672229360861d830eb11"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y014_height.tif": {
+        "bytes": 4459335,
+        "sha256": "b4f25e0bff19cc9d19a1e484097f99babf5236ec67a9a3ddc0ec3bb696a25628"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y009_height.tif": {
+        "bytes": 6670327,
+        "sha256": "eec7307d109373c104e09de5abea0dbd499838ba3b2383aac8f8c74685383d3d"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y010_height.tif": {
+        "bytes": 10364635,
+        "sha256": "72cd9e5c4b69abac71342c454ae6348e13ff2aa2668608f4903fa9a3ce603685"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y011_height.tif": {
+        "bytes": 5279959,
+        "sha256": "fe59d4fdcc261a58698028329ce9ad1fa1ec9fe00c505dbc82b719d5c3aaa1dd"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y009_height.tif": {
+        "bytes": 6126063,
+        "sha256": "2bfba09be425395903f5160af2820d4aa320259248ef4f4ba58061d05b95f4a3"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y010_height.tif": {
+        "bytes": 6718179,
+        "sha256": "a226ddade3f1c363f09363b8c6db913efa9f8f9694c1b4413a230ad9a9879ee9"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y011_height.tif": {
+        "bytes": 5576413,
+        "sha256": "88bd169764fabed5b06c7640eaad572f1efa2aefb77189b7ceb52646728fdc58"
+      },
+      "data/harmonized/phase1a/vegetation/x002_y011_labels.tif": {
+        "bytes": 513464,
+        "sha256": "ce2b467a786808f8dec7ce7bc3993f54364ca11eb936f6298caa0d3185cac395"
+      },
+      "data/harmonized/phase1a/vegetation/x002_y012_labels.tif": {
+        "bytes": 589066,
+        "sha256": "58f485c1e97b008a1f287481caf32b2e80f15b427c88fe145f1d8b473231923d"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y010_labels.tif": {
+        "bytes": 352448,
+        "sha256": "48ea9bbcc047b099e8ec20caf35730f97e5b46e93de45b3d1cc723550d1a3890"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y011_labels.tif": {
+        "bytes": 369264,
+        "sha256": "46ebfef6c75451ae7bbcbff00d0c83d62f1806482f2a745ac9f651b449416686"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y012_labels.tif": {
+        "bytes": 435450,
+        "sha256": "847f993b44951f5b278b402b315059c81de6b0f0d51c0f0bf6f1dd3291f0818b"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y013_labels.tif": {
+        "bytes": 421060,
+        "sha256": "9530977d084f1c0b70ccd275013f2373cb1cc63f86aadef242a80db0eebced4c"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y009_labels.tif": {
+        "bytes": 542430,
+        "sha256": "46033eb0b96daf8e50b7d1239819c1c5fd7a000f8b8dace4f1768fb1d6bab20b"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y010_labels.tif": {
+        "bytes": 358918,
+        "sha256": "2ea6cf562e78827bda7cc62224195777db4b5b6e2793d24b622904ec3bd944b8"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y011_labels.tif": {
+        "bytes": 346944,
+        "sha256": "eb7e1b12a1c66d485e96bae4eade31a9267c1375ec66001aa6d40c1d577f74f2"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y012_labels.tif": {
+        "bytes": 274818,
+        "sha256": "e57629c2b4b7630a6e62efa0a5ac3a2a41e63b67b9e6789c6989262e372fdd57"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y013_labels.tif": {
+        "bytes": 390212,
+        "sha256": "287ef2a7283b0e628cb0249920771f60e125932469302e10cf6be41a6a931a43"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y009_labels.tif": {
+        "bytes": 560150,
+        "sha256": "e6d977d990d52b1eadfb4923c603217bc67564d09789b4f1acd0e602adade866"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y010_labels.tif": {
+        "bytes": 358830,
+        "sha256": "334d5186fce74c7dcd59f40785e2adc2e471ce58b16fc00122c2c07f55767d13"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y011_labels.tif": {
+        "bytes": 309208,
+        "sha256": "95728b3a749971682dec6931a47d5da2f84987ac5002f58b62b8d46a7ab00a6e"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y012_labels.tif": {
+        "bytes": 296092,
+        "sha256": "ce5de677ac9ef0b94d686cb061ffb7ebfdfde362cc4f61b432b1669062424014"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y013_labels.tif": {
+        "bytes": 409636,
+        "sha256": "9d8aae8acb263858b56af00d074fba518fc07a150622b4544c6c883b1fc923ab"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y014_labels.tif": {
+        "bytes": 429202,
+        "sha256": "6b24fbef66f92edc1b293829629d78604fb45746785494792e617c889666854a"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y007_labels.tif": {
+        "bytes": 541432,
+        "sha256": "dff56e1826ff00bce832143767de1cd37d9555e4fa4c04836d48303efef61f3f"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y008_labels.tif": {
+        "bytes": 507550,
+        "sha256": "fc6d4a32b89e52220f16178829b7758af9dd7d254e17d04860cc8cface2569d2"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y009_labels.tif": {
+        "bytes": 463294,
+        "sha256": "19da1eab0247a81ee789be066823ba0b6520502c8cf21d341788a7d1e6ea13cd"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y010_labels.tif": {
+        "bytes": 359940,
+        "sha256": "20a9026152f711c95ffdc1f9959af7790a2888c1d7fad924a819ef29832ac66d"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y011_labels.tif": {
+        "bytes": 319640,
+        "sha256": "48bbcb6fa1d9b77f4fb7c37d81176d03171bb1da92c684f0a6e87ccab8735496"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y012_labels.tif": {
+        "bytes": 218500,
+        "sha256": "debf92fc4c969ebdab6c697aa7b6ef564b4c0ec688b97fb673dd4830c0dceaaf"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y013_labels.tif": {
+        "bytes": 278968,
+        "sha256": "b588ceae4843f9d587ea45d7ffb31306ea77f539d07b6979e33f3c7b8051205f"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y014_labels.tif": {
+        "bytes": 351706,
+        "sha256": "7fab7877aac06f7f895d50947cf1112016061a3b8d112bf8ff8385a3b570ebf5"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y007_labels.tif": {
+        "bytes": 553228,
+        "sha256": "af17e6094eaeb92f9efc44317b8d42f6af99bda525ad3b0bde53a2b56fff2b8c"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y008_labels.tif": {
+        "bytes": 551864,
+        "sha256": "204e3a12b95f35a3749a5d80088f3407dac256eff206c77b697d7b5d86fb4805"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y009_labels.tif": {
+        "bytes": 468840,
+        "sha256": "2ead7963ab540db292a3c3bda4515b34b433eb60140838b8e501c2c3146f897f"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y010_labels.tif": {
+        "bytes": 362958,
+        "sha256": "d1ed0afbca95a9ad8caee42838cf0871b03df3d8dfb82f1203ade93933073a29"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y011_labels.tif": {
+        "bytes": 214276,
+        "sha256": "9bd1030e31147dc8f8730164e88621e1896f1cc7386acdae160f492bb27d21dd"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y012_labels.tif": {
+        "bytes": 136324,
+        "sha256": "a07035a09b87d37e4cd02c6268f75b78b12109abd2dec6b879954c2fafcf8061"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y013_labels.tif": {
+        "bytes": 258198,
+        "sha256": "04d0686c4713a73da0ecbbf1e45c093280d80b5e0232e58e03461afbe3a970af"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y014_labels.tif": {
+        "bytes": 374552,
+        "sha256": "2631496a4dd69e2c091779832d08ccb73a7ac69ac566d9bb2d7becc7eb9fb7a0"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y007_labels.tif": {
+        "bytes": 534594,
+        "sha256": "ee2f0559ebf7804560ffe69457dcbdc33b2f8d57f847437eb07ff110c836c294"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y008_labels.tif": {
+        "bytes": 525584,
+        "sha256": "272134cefda3aeb93004a8fc3da8cac30deab710b91be39debcd15013a45bd73"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y009_labels.tif": {
+        "bytes": 442362,
+        "sha256": "c1f03ad6b644eeabdfc52f949eeeaa017752e5dc20815e800ee33b69ff8e02b8"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y010_labels.tif": {
+        "bytes": 350350,
+        "sha256": "f265e2e2123efcc1d4f1e934f9ec742adef985a1e754c90afb52b6dba32f0515"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y011_labels.tif": {
+        "bytes": 267460,
+        "sha256": "8c3826992be36b96107ab36e9f0e4121c5e8cb30474107bd38422ff7109d7599"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y012_labels.tif": {
+        "bytes": 267628,
+        "sha256": "a71dcf39566c5b1e76be7a7746b733c174396a1da16671d30b928e4e37715f81"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y013_labels.tif": {
+        "bytes": 313888,
+        "sha256": "53b1fc02f25dfe5bc7f15e1671519db60b43f97b323bca10c413d456d579e609"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y014_labels.tif": {
+        "bytes": 322298,
+        "sha256": "652c914df84afe52ab0920aec3b4d6340e406c3f349368fecc76add0983ab066"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y007_labels.tif": {
+        "bytes": 451180,
+        "sha256": "54b1f802b995507e5f5c66bd0b8101e2816230385854b5ca69a8b073c0f5cc09"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y008_labels.tif": {
+        "bytes": 499792,
+        "sha256": "6679f80d557e000588370f27ac37e97a1dc23d64c775bb8d03c1fcf5c90a0f42"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y009_labels.tif": {
+        "bytes": 363550,
+        "sha256": "58bd90119ace9946a200fd0b9ebe28ac927191e3eb77b4db7be3269958c8cd64"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y010_labels.tif": {
+        "bytes": 342932,
+        "sha256": "eeb6eea9c48e305ba73dac57d5ffd02f11461aa777caee966da029054a6a6943"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y011_labels.tif": {
+        "bytes": 369382,
+        "sha256": "27d9aba007450e5c89b2269b7bc0c98283e13a68534e547bf9c4b1ddc29b118e"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y012_labels.tif": {
+        "bytes": 402292,
+        "sha256": "8d8abd8d366a8c296d143606572a02c03dc7f7e87511a5f5393861b7849f69ca"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y013_labels.tif": {
+        "bytes": 384234,
+        "sha256": "c0b3f892896281e156b027f7434be4be7d4a0a0c2b831bdf8ec036de1f646fc8"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y014_labels.tif": {
+        "bytes": 387176,
+        "sha256": "4203559f565849fecd06e8ca40758c7f9cc87cefd0b1dfb94e737864b4f14681"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y009_labels.tif": {
+        "bytes": 414112,
+        "sha256": "73572b72e1826fed6c18e3c6bf0422a1267e685d2adefbaf7d04ca9acc89c5b6"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y010_labels.tif": {
+        "bytes": 270910,
+        "sha256": "61ce26a85f36e7f4979ec7189b96f10b65c62d1a21ec671ea0122bcfe1812ae3"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y011_labels.tif": {
+        "bytes": 387200,
+        "sha256": "24d8c73fc5ea6eec04aa659d097959fa38d030379c10d0498181669308645e77"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y012_labels.tif": {
+        "bytes": 467704,
+        "sha256": "62f065f44c835427cbf4af1858e28c52dfa1b86b5050ffde811e43767cc29e67"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y013_labels.tif": {
+        "bytes": 412682,
+        "sha256": "544ad3d132f2ac674d6684572e9c9aa4a8600184fb59d9e85d00eb25d91dd3bd"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y014_labels.tif": {
+        "bytes": 426784,
+        "sha256": "0d98e67abd95f4f12c9c5a80d276f6e38cf2a43ab0ee8ae0c14869ba040c9111"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y009_labels.tif": {
+        "bytes": 426132,
+        "sha256": "3bf46f2d6023d16c812ccb6f0cebd007c5261992b5896324bf0ec63302f1a014"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y010_labels.tif": {
+        "bytes": 256244,
+        "sha256": "6186f50afc8bd18772f888fab6d497429b218fc233141e50a1a722204fd8d3f7"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y011_labels.tif": {
+        "bytes": 468424,
+        "sha256": "f17a979ce226f1beccb1a033eeeb4c2e535d2081eaa20e64af890c4ee2badf9c"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y009_labels.tif": {
+        "bytes": 584394,
+        "sha256": "8219f3983f4896b6b0c2bf11368c685be64026f97734f4262a830185c65ee9c6"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y010_labels.tif": {
+        "bytes": 495550,
+        "sha256": "e716e2fb7c6d87637c812b746d3c36b439def000a29c6a339ac01eafcab2877e"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y011_labels.tif": {
+        "bytes": 505144,
+        "sha256": "a12a1fdd226b20cf02a23d8e62cc83f9e4dfde60ddb45439f2150c680affc9a7"
+      },
+      "data/harmonized/phase1a/vegetation/x002_y011_flags.tif": {
+        "bytes": 315454,
+        "sha256": "c9fdb6de058c1b58b2a611d7169444f3a92e96eb191adbec8608f070da14a2e8"
+      },
+      "data/harmonized/phase1a/vegetation/x002_y012_flags.tif": {
+        "bytes": 321590,
+        "sha256": "988ee35047faa55f493b3893911f71e14f773792737ea09e851393d73e5bf079"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y010_flags.tif": {
+        "bytes": 204784,
+        "sha256": "f374a7f5a5afa2b76489df7260164853fa8b9ab7bc6a72c895a464dd030a3746"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y011_flags.tif": {
+        "bytes": 273292,
+        "sha256": "5027f8d4fcd3edde60513c93915ab0524970de3f7691ab8a0f0a0718b7462365"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y012_flags.tif": {
+        "bytes": 257758,
+        "sha256": "40673cd28c98356684df8bc171b71f370f5275cbdc8f1f7a2c986315aafdd0c4"
+      },
+      "data/harmonized/phase1a/vegetation/x003_y013_flags.tif": {
+        "bytes": 247566,
+        "sha256": "bc8beac436c786a699ad4de9137faa45e5fcfc73b1a11526a1dbc31ab7599119"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y009_flags.tif": {
+        "bytes": 295670,
+        "sha256": "54a79e902a770a040fcdd959183e754e89050024ed0139285c81aa2491a11f10"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y010_flags.tif": {
+        "bytes": 210684,
+        "sha256": "47d9fba3b1774bdfe4601e4322cd02b712bb48adc01c56d2294e157bd9aa10a5"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y011_flags.tif": {
+        "bytes": 233386,
+        "sha256": "3180a4ded01563903472b7d409b6a69e7c489661f2f57a3c562693650dc1e1d4"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y012_flags.tif": {
+        "bytes": 182292,
+        "sha256": "b329d485a58e46c77a2dbb8f7bd5de499cd630626689fb931890e8c9ee3be44f"
+      },
+      "data/harmonized/phase1a/vegetation/x004_y013_flags.tif": {
+        "bytes": 219304,
+        "sha256": "3102f30d676a91ddf00cb70bb2b48dc677635cc54ed8213fb31b95cbd892e0fe"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y009_flags.tif": {
+        "bytes": 304424,
+        "sha256": "c5b678822fb0213bafc12398929a20b83ea6e34ba552933df259382572d6aafc"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y010_flags.tif": {
+        "bytes": 207262,
+        "sha256": "383398bb7a9c5d65e95a9fc833caa80f81e6d734a842fbf68cd5b08f8e632a73"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y011_flags.tif": {
+        "bytes": 180632,
+        "sha256": "01b2785ad00e6f365d64396bc95886dfd988a91f2bbec27177ac6678a4fd6528"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y012_flags.tif": {
+        "bytes": 173224,
+        "sha256": "f41f930fdcdcb7f5ae89635345240ceef1729c72454394f56887c72fdf127c5d"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y013_flags.tif": {
+        "bytes": 224588,
+        "sha256": "8286798164f6e6b0384f25e77521afd773930dec005086452ff470f22082d3ed"
+      },
+      "data/harmonized/phase1a/vegetation/x005_y014_flags.tif": {
+        "bytes": 238236,
+        "sha256": "1f2093383b6bbc8770758df9dc941fdc30093d723d93638b18698ffb5235f95d"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y007_flags.tif": {
+        "bytes": 292518,
+        "sha256": "3929fdf9e2a95f40faf8330b8df9294a096f77abd00f18cba918bbb7751631a9"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y008_flags.tif": {
+        "bytes": 285854,
+        "sha256": "03757b12673ef989d4417eecbdef0976e8f5e3c89c8201f6c8a35a208a4a68dc"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y009_flags.tif": {
+        "bytes": 258922,
+        "sha256": "f4124d8f393a51ed54f49022d24c61f93dca922bbfd942c820fbfbce4f372b41"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y010_flags.tif": {
+        "bytes": 200988,
+        "sha256": "bd295a4f8c2a9491deb605162c4e7285e08f57b708e61ccd435e851142f84122"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y011_flags.tif": {
+        "bytes": 198098,
+        "sha256": "ef4a6fcfd552cfbf0e754ef7a632269b4bbce2438560259792e6ac5e89349d84"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y012_flags.tif": {
+        "bytes": 132478,
+        "sha256": "2fdf18b011a7b2e3b2270656a9f4fb306d66334bafeb29025f0194db5b04de57"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y013_flags.tif": {
+        "bytes": 164438,
+        "sha256": "852de107e6480771816f6e0385eafa6b38049ed457c7cd063611a47a13e67d40"
+      },
+      "data/harmonized/phase1a/vegetation/x006_y014_flags.tif": {
+        "bytes": 206410,
+        "sha256": "74649f4eeeb75e75102a355aabdd8a3313143d657601b8dfd3e202ac43b86c1f"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y007_flags.tif": {
+        "bytes": 310010,
+        "sha256": "d5d44f346a9feb27034cd34a006508812084daf2144dbed9f7b99c385d191ec7"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y008_flags.tif": {
+        "bytes": 314500,
+        "sha256": "68b2c302f04da2ed057efdb944e8c7bc90e16c4cc39a89a3d105fd722e221f6a"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y009_flags.tif": {
+        "bytes": 267744,
+        "sha256": "c3e6f8e3ca36e463911c38ef77f88612feeb9bc3d7a82bae2de63e01a69330e6"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y010_flags.tif": {
+        "bytes": 204140,
+        "sha256": "4068b29b06a669a616dae1f27bc039259c1e47d6a0325d95035c843913c41f62"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y011_flags.tif": {
+        "bytes": 128056,
+        "sha256": "f7d2d1b1292ac6f9b28a19ced47a6c1fba1da2e8390f1e49812285ef59f99de3"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y012_flags.tif": {
+        "bytes": 89098,
+        "sha256": "55fe50682978e578fe6664991c2770d3b0b845697f7c8b96ed06d27eb1defca3"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y013_flags.tif": {
+        "bytes": 147976,
+        "sha256": "12ade48cf010f0226b911be74f6e5f89b4db8f813bc48ed76558440da9432bd8"
+      },
+      "data/harmonized/phase1a/vegetation/x007_y014_flags.tif": {
+        "bytes": 221894,
+        "sha256": "57fc6ce6242322de0959bd3bb53dfcafd52d2b086cccc3ebe4dd97dc0fdbec62"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y007_flags.tif": {
+        "bytes": 297384,
+        "sha256": "a0a0c6136446f865b46099bda2b30976be783e22aa7f07a2d25712c03dff2747"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y008_flags.tif": {
+        "bytes": 293800,
+        "sha256": "d841d73c5c75bf8fcb23f471da9f5dcdd6739b62b87d9222efc2722fa1d9c05d"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y009_flags.tif": {
+        "bytes": 248978,
+        "sha256": "0a31f0810efb6f5a2fd2062e4eada4f37b10596c48c1b39f24e8b32fa5f734b3"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y010_flags.tif": {
+        "bytes": 199712,
+        "sha256": "5cca805c77e96b2e3a66f3ed5a52342584f1b7f454aeed3922992ae56a4534e6"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y011_flags.tif": {
+        "bytes": 158152,
+        "sha256": "e64f6a49c47ee7bd4c47574e3325dfa0823f0fd26914bffaff9d5fe5dc77c8b2"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y012_flags.tif": {
+        "bytes": 152832,
+        "sha256": "76738775da6554af377a113e1742c9894162890166fc8452ebe8ad9417ae1bef"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y013_flags.tif": {
+        "bytes": 185302,
+        "sha256": "4e9ed143a3452527817805a30f9dafa0df73bf980f20a2d5eb29b719c168c99d"
+      },
+      "data/harmonized/phase1a/vegetation/x008_y014_flags.tif": {
+        "bytes": 201948,
+        "sha256": "2907fd2c318dcdff7505ce52d9c0fe5235d54218c8b7ff3f814ebae1674d0d1e"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y007_flags.tif": {
+        "bytes": 255458,
+        "sha256": "525c3bc5e184395c8177eab4199c6e373001bbb09c73473f28514e164188f0a6"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y008_flags.tif": {
+        "bytes": 279302,
+        "sha256": "41a5868ec6a323679c03d60e6afeee43d6591a2111075236941e57d003aaccc2"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y009_flags.tif": {
+        "bytes": 208018,
+        "sha256": "100667b8a48e5dad22df8f1d02b543eaa28c4bb981d07fd14b4226643adbcf76"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y010_flags.tif": {
+        "bytes": 197150,
+        "sha256": "0fda879f5524139bb678f9bd9ff6f4b173fa7766d4dda8ae624f28fc945ff231"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y011_flags.tif": {
+        "bytes": 211352,
+        "sha256": "a8421d8082a952fd678c93a254c1dd18964dbf376cb40b6fc400139524df4a23"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y012_flags.tif": {
+        "bytes": 229794,
+        "sha256": "5242762041252ab39660ce2feaa626ef80b5ecf650d80f568b84c1c52f59067e"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y013_flags.tif": {
+        "bytes": 233572,
+        "sha256": "300f8bd31ee9b316edc2b3321d2cbb9559c01ee207b40af948a422b2f0d74f08"
+      },
+      "data/harmonized/phase1a/vegetation/x009_y014_flags.tif": {
+        "bytes": 225864,
+        "sha256": "6d69693633a082303af747971cddea2593cbe71efb8c2bd916e68f975ee5c319"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y009_flags.tif": {
+        "bytes": 234106,
+        "sha256": "312f0627801dcc63e314249b6d9e14e86f2745559ecd14e791583bb18e03d879"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y010_flags.tif": {
+        "bytes": 168374,
+        "sha256": "da040f3b618beb271e5159ec5be51453c8d0e489c137a6610b5fbcb5e60eae6c"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y011_flags.tif": {
+        "bytes": 227066,
+        "sha256": "a835fedd555bda1a121c50245efae4a973f9995912e998161ca09ddcb69afa67"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y012_flags.tif": {
+        "bytes": 275368,
+        "sha256": "42df15f43a1bb6b43e7c2df788ce8c3739c94dfb549ea516989ffb8e5fa1b021"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y013_flags.tif": {
+        "bytes": 244040,
+        "sha256": "c4522c5d57cb9fa6a6235ef3ca83d41fc539ba46ac58454c56e154b37a6d9239"
+      },
+      "data/harmonized/phase1a/vegetation/x010_y014_flags.tif": {
+        "bytes": 252564,
+        "sha256": "3a99adffc5c3190ae31560e07206c6e8f475e37b8a7b757eda91c0853f952b8e"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y009_flags.tif": {
+        "bytes": 245408,
+        "sha256": "83f23016f39675a88f00dec07e89d7d68b6d14dfc669c8149f70e5e91be3fcdd"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y010_flags.tif": {
+        "bytes": 167146,
+        "sha256": "79ffc69fedd52e460fbf7ea2900cc0a78c4324a6e8ae84f35bbbf43a6bb7fe55"
+      },
+      "data/harmonized/phase1a/vegetation/x011_y011_flags.tif": {
+        "bytes": 269722,
+        "sha256": "7d1d9dc118eb504a08f8727c7052226afcbfeee62579807a459ab7aad4237be6"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y009_flags.tif": {
+        "bytes": 316764,
+        "sha256": "2914033bae813cc170eb9fc329c94dadd57538ff9e21bd947b5e0e324d5a0691"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y010_flags.tif": {
+        "bytes": 284264,
+        "sha256": "2cb0304e411cef61ba8687725f9092be4b33ae13cbadd1ffba9720587859439d"
+      },
+      "data/harmonized/phase1a/vegetation/x012_y011_flags.tif": {
+        "bytes": 286434,
+        "sha256": "345cff997a0f909fc6617c1ef8fa827967744cd803d1678355e05a936c401d95"
+      },
+      "data/harmonized/phase1de/destination_cooling.parquet": {
+        "bytes": 753902,
+        "sha256": "2daba06f149e01039bef6c87fedd4557546a65ca5a02ee48a204309d58445226"
+      },
+      "data/harmonized/phase1c/walking_edges.parquet": {
+        "bytes": 25427999,
+        "sha256": "1130f20d1c02ec9440edd3f673738c867def754b783022bd2f09ce81ac65308c"
+      },
+      "data/harmonized/phase1c/entrances.parquet": {
+        "bytes": 353540,
+        "sha256": "85986db1ee425b77c93f30525696c111c345dcd1a92863851fe358661432d36f"
+      },
+      "data/harmonized/phase1c/population_origins.parquet": {
+        "bytes": 314840,
+        "sha256": "3f1db3bd710f06d6f274b9722789726889fde5dd960a82bf9304e2fa9d4fc5f7"
+      },
+      "data/harmonized/phase1c/network_node_accessibility.parquet": {
+        "bytes": 21822893,
+        "sha256": "b0d80a95310db925eae45685b76a6afab6889a7c1831e4f6ecbe907190f30f38"
+      },
+      "data/harmonized/phase1de/grid_distances.parquet": {
+        "bytes": 221706,
+        "sha256": "b57890d95084cd81ec7287e838a79119aa07f9e3b9d34bac94391c4d73a50869"
+      },
+      "data/harmonized/phase1c/population_accessibility.parquet": {
+        "bytes": 910663,
+        "sha256": "53575964dc0987072f26e7d5c3f43209b80d5c56ad653cf1091753cdf0b676d5"
+      },
+      "data/harmonized/phase1a/global/population_grids.parquet": {
+        "bytes": 697380,
+        "sha256": "bf2a6034a4f9aa83883b9c1c3834909bc14137645800b136ea17c5202572860b"
+      },
+      "data/harmonized/phase1a/global/study_areas.parquet": {
+        "bytes": 139874,
+        "sha256": "4585050c013f59aba22a80af6da439f8d087ff182abfd2aa71467317de5736ac"
+      },
+      "data/harmonized/phase1de/speed_changed_grids.parquet": {
+        "bytes": 193481,
+        "sha256": "a76187a797de87443ce0ad6d8829098e3fa95a2c7446c7e8b52f21b3fa1a1161"
+      },
+      "data/harmonized/phase1de/group_coverage.parquet": {
+        "bytes": 351549,
+        "sha256": "d3874242404d24e3625701be226dec0b81506e38b398615a4d7831908598d785"
+      },
+      "data/harmonized/phase1de/grid_scenarios.parquet": {
+        "bytes": 672145,
+        "sha256": "1f7105ee938bfcbb1069e7a56970654354acb6e0e4736a361be27e9036894b22"
+      },
+      "data/harmonized/phase1de/speed_differences.parquet": {
+        "bytes": 80711,
+        "sha256": "0070d92f5a2c29e4da7b03e040ed06033507d1035e2ef45afd82ffa085913174"
+      },
+      "data/harmonized/phase1de/sensitivity_summary.parquet": {
+        "bytes": 15720,
+        "sha256": "5d46e3936d4d50beaf284abb649232117899ad9a54d35125e4c373d56f0e8452"
+      },
+      "data/harmonized/phase1de/spatial_group_coverage.parquet": {
+        "bytes": 2768198,
+        "sha256": "80b6e7e3397bd1c69250f960fd11838b462265ee33835231ae9bb9f803048407"
+      },
+      "data/harmonized/phase1de/population_grids.parquet": {
+        "bytes": 909439,
+        "sha256": "44d46ca89e308ded63a8e262c5c0d0e87b3545155a548339a1cde262f942e96a"
+      },
+      "data/harmonized/phase1de/cooling_effects.parquet": {
+        "bytes": 102892,
+        "sha256": "e5f16768604a9d7448946724b12847bae34d11625d2dc12695a27b9a00c0178b"
+      },
+      "data/harmonized/phase1de/distance_changes.parquet": {
+        "bytes": 81270,
+        "sha256": "0e404cb3829e0a4aa12fd40ec8d21ef34035673b645bc0a410ae272fcbc6f9a5"
+      },
+      "data/harmonized/phase1de/node_distances.parquet": {
+        "bytes": 41045535,
+        "sha256": "10cb4239fc5da78d81b65189af49abb647e34ffd406966cecfee311aac269206"
+      },
+      "data/harmonized/phase1de/speed_changed_only.parquet": {
+        "bytes": 601993,
+        "sha256": "5ac0e126fa3ee0fe872dd6c93969d89febcce408d7ed86afdf7ad76acf1fc6cd"
+      },
+      "data/harmonized/phase1a/global/parks.parquet": {
+        "bytes": 1724500,
+        "sha256": "8c37d5243b5d45fded3696ad16dd0ef83e0ff89cd28459d8d56a47c1f6b028bf"
+      }
+    },
+    "licence_and_provenance": "docs/redistribution.md; config/source_licences.json",
+    "reproduction": "docs/reproduction.md"
+  },
+  "experiment_design": {
+    "configuration": "config/park_size.yaml",
+    "baseline": "config/phase1de.yaml",
+    "city_registry": "config/cities.yaml",
+    "geometry": "Exact accessible connected components; source parent attributes retain parent_ scope.",
+    "contributions": "Overlapping counts must not be added; nearest destination credits partition gains; sole-small-space counts hold other destinations fixed.",
+    "uncertainty": "Valid positive heights, valid-zero background and source NoData kept distinct; B..C is proxy-status uncertainty, not a temperature interval."
+  }
+}

@@ -1,0 +1,3 @@
+* text=auto
+*.geojson linguist-generated=true
+dashboard/data/** linguist-generated=true

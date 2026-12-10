@@ -1,0 +1,50 @@
+schema_version: '1.0.0'
+study_registry: config/cities.yaml
+analysis_crs: EPSG:2154
+phase1a_dir: data/harmonized/phase1a
+phase1b_dir: data/harmonized/phase1b
+phase1c_dir: data/harmonized/phase1c
+output_dir: data/harmonized/phase1de
+report_dir: reports/phase1de
+dashboard_dir: dashboard/data/phase1de
+cache_dir: data/harmonized/phase1de_cache
+speeds:
+  - {speed_id: s3p6, kmh: 3.6, role: policy_aligned_reference}
+  - {speed_id: s4p8, kmh: 4.8, role: comparison}
+default_speed_id: s3p6
+speed_reference:
+  publisher: Institut Paris Region
+  source_url: https://www.institutparisregion.fr/fileadmin/DataStorage/SavoirFaire/NosTravaux/planification/idf2040/carteevtsdrife/OffreCarenceEV2026_Note_V2-.pdf
+  physical_page: 2
+  definition: 600 metres in ten minutes at 3.6 km/h
+  scope: Speed aligned; existing 200 m fiscal origins, OSM network and strict comparator retained rather than replicating the IPR 500 m mesh-average model
+minutes: 10
+comparator: strictly_less_than
+height_threshold_m: 8
+high_coverage_threshold: 0.5
+eligibility: reuse_phase1c_primary_open_free_connected_component_at_least_one_hectare
+baseline: {entrance: tagged_and_inferred, allocation: area_uniform, imputation: include_all}
+entrance_scenarios: [tagged_and_inferred, tagged_only]
+allocation_scenarios: [area_uniform, centroid_assignment]
+imputation_scenarios: [include_all, exclude_200m_imputed, exclude_either_imputed]
+case_labels:
+  A: Conventional eligible public spaces
+  B: Confirmed high potential on accessible component
+  C: Possible high potential on accessible component
+  X: 'EXPLORATORY UNVALIDATED: NoData and valid-zero background assumed nonvegetation'
+groups:
+  - {group_id: population, field: population, unit: persons, reference: population}
+  - {group_id: age_0_3, field: age_0_3, unit: persons, reference: population}
+  - {group_id: age_4_5, field: age_4_5, unit: persons, reference: population}
+  - {group_id: age_6_10, field: age_6_10, unit: persons, reference: population}
+  - {group_id: age_11_17, field: age_11_17, unit: persons, reference: population}
+  - {group_id: age_18_24, field: age_18_24, unit: persons, reference: population}
+  - {group_id: age_25_39, field: age_25_39, unit: persons, reference: population}
+  - {group_id: age_40_54, field: age_40_54, unit: persons, reference: population}
+  - {group_id: age_55_64, field: age_55_64, unit: persons, reference: population}
+  - {group_id: age_65_79, field: age_65_79, unit: persons, reference: population}
+  - {group_id: age_80_plus, field: age_80_plus, unit: persons, reference: population}
+  - {group_id: age_unknown, field: age_unknown, unit: persons, reference: population}
+  - {group_id: households, field: households, unit: households, reference: households}
+  - {group_id: poor_households, field: poor_households, unit: households, reference: households}
+  - {group_id: nonpoor_households, field: nonpoor_households, unit: households, reference: households}

@@ -1,0 +1,80 @@
+schema_version: '1.0.0'
+study_registry: config/cities.yaml
+analysis_crs: EPSG:2154
+output_dir: data/harmonized/phase1a
+report_dir: reports/phase1a
+cache: true
+geometry:
+  polygon_only: true
+  area_tolerance_m2: 0.01
+population:
+  allocation: fraction_only_counts_unallocated
+  poverty_denominator: households
+  population_scope: fiscal_population_2021
+providers:
+  study_areas:
+    type: local_vector_study_areas
+    provider_id: ign_admin_express_2026
+    municipalities: data/raw/admin/communes_2026.geojson
+    children: data/raw/admin/municipal_arrondissements_2026.geojson
+    fields: {code: code_insee, name: nom_officiel, child_parent: code_insee_de_la_commune_de_rattach}
+  parks:
+    type: local_vector_parks
+    provider_id: ipr_bev2024
+    path: data/raw/parks/ipr_regional.geojson
+    observation_year: '2023–2025 mixed; source dateinfo retained'
+    fields:
+      row_id: id_bev
+      entity_id: numero
+      name: nom
+      city_code: insee
+      opening: statutouv
+      fee: entreepay
+      part_area_m2: surfdonnee
+      total_area_ha: surftotha
+      open_area_ha: surftotouv
+    opening_codes: {'1': open, '2': agreement, '3': restricted, '4': closed, '9': planned}
+    fee_codes: {'0': free, '1': paid}
+  population:
+    type: local_vector_population
+    provider_id: insee_filosofi_2021
+    path: data/unpacked/filosofi/carreaux_200m_met.gpkg
+    observation_year: 2021
+    native_grid_side_m: 200
+    fields:
+      source_cell_id: idcar_200m
+      parent_cell_id: idcar_1km
+      source_city_codes: lcog_geo
+      population: ind
+      households: men
+      poor_households: men_pauv
+      income_level_sum: ind_snv
+      imputed_200m: i_est_200
+      imputed_1km: i_est_1km
+      age_0_3: ind_0_3
+      age_4_5: ind_4_5
+      age_6_10: ind_6_10
+      age_11_17: ind_11_17
+      age_18_24: ind_18_24
+      age_25_39: ind_25_39
+      age_40_54: ind_40_54
+      age_55_64: ind_55_64
+      age_65_79: ind_65_79
+      age_80_plus: ind_80p
+      age_unknown: ind_inc
+  vegetation:
+    type: local_offset_raster
+    provider_id: apur_vegetation_2021
+    tiles_glob: data/raw/vegetation/tiles/*.tif
+    source_masks_glob: data/raw/phase1a_apur/masks/*.lerc
+    source_mask_recovery_budget_bytes: 134217728
+    footprint: data/raw/metadata/apur_item1.json
+    footprint_format: esri_json_rings
+    source_crs: EPSG:2154
+    observation_year: 2021
+    zero_semantics: unresolved_background_or_missing
+    encoding_ranges:
+      - {name: private, minimum: 0, minimum_inclusive: false, maximum_exclusive: 100, offset: 0, encoding_class: 1, ownership: 1}
+      - {name: public, minimum: 100, minimum_inclusive: true, maximum_exclusive: 200, offset: 100, encoding_class: 2, ownership: 2}
+      - {name: outside_mgp_ownership_unknown, minimum: 1000, minimum_inclusive: true, maximum_exclusive: 1100, offset: 1000, encoding_class: 3, ownership: 0}
+    encoding_note: Conservative decoding domains for documented offsets; unrecognized codes are flagged, never reduced modulo 100 or silently treated as heights. Outside-MGP is geography, not an ownership class.

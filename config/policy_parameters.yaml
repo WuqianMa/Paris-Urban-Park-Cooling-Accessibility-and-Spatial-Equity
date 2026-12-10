@@ -1,0 +1,62 @@
+schema_version: 1
+interpretation_rule: These are attributed official policy or methodology parameters,
+  not a new score. Paris-specific classification and objectives do not become national
+  legal requirements. Units, comparators and dates must remain explicit.
+parameters:
+- name: sdrife_public_green_space_access
+  value: 10
+  comparator: less_than
+  unit: minutes_walking
+  definition: Access from residence or workplace to a green or natural space open
+    to the public; the same orientation specifies minimum space area of one hectare.
+  geographic_applicability: Île-de-France; initial cities all included
+  source: SDRIF-E, Orientations réglementaires, OR27
+  source_url: https://www.institutparisregion.fr/fileadmin/DataStorage/SavoirFaire/NosTravaux/planification/idf2040/sdrife/fascicules-cartes/okdecret/Sdrif_2025_OR.pdf
+  publication_or_effective_date: '2025-06-10'
+  date_note: Approval decree 2025-517 dated 10 June; publication in Journal officiel
+    12 June. Source PDF identifies the approval date. No additional legal effective-date
+    interpretation is made.
+  supporting_page_or_section: Physical PDF page 22, printed page 20, OR27
+  applicability_note: Planning orientation; source does not specify a walking speed,
+    delay model or straight-line distance conversion.
+- name: sdrife_minimum_space_for_access_target
+  value: 1
+  comparator: greater_than_or_equal
+  unit: hectare
+  definition: Minimum public green/natural space area accompanying the OR27 less-than-ten-minute
+    access target.
+  geographic_applicability: Île-de-France
+  source: SDRIF-E OR27
+  source_url: https://www.institutparisregion.fr/fileadmin/DataStorage/SavoirFaire/NosTravaux/planification/idf2040/sdrife/fascicules-cartes/okdecret/Sdrif_2025_OR.pdf
+  publication_or_effective_date: '2025-06-10'
+  supporting_page_or_section: Physical PDF page 22, printed page 20
+- name: paris_cooling_refuge_access_target
+  value: 7
+  comparator: less_than
+  unit: minutes_walking
+  definition: All Parisians to be within seven minutes on foot of a cooling island
+    by day and night by 2030.
+  target_population_percent: 100
+  target_year: 2030
+  geographic_applicability: Paris municipality only
+  source: Paris Plan Climat 2024–2030, Déployer les îlots de fraîcheur, action 40
+  source_url: https://cdn.paris.fr/paris/2025/06/25/plan-climat-fr-WxE3.pdf
+  publication_or_effective_date: '2024-11-20'
+  date_note: Adopted 20 November 2024; downloaded current French PDF linked by city,
+    uploaded June 2025.
+  supporting_page_or_section: Physical PDF page 25, left printed page 48; action list
+    physical page 87
+  applicability_note: Cooling islands include multiple refuge types; this is broader
+    than parks alone. Not applied to Cachan/Villejuif as municipal policy.
+- name: apur_paris_high_vegetation_height
+  value: 8
+  comparator: greater_than
+  unit: metre
+  definition: Vegetation taller than eight metres used to characterize expected daytime
+    shade in the Paris cooling-space classification.
+  geographic_applicability: Paris classification; no national legal status
+  source: APUR Note 131 (July 2018), and Paris cooling-space dataset documentation
+  source_url: https://www.apur.org/sites/default/files/documents/publication/etudes/8p131_parcours_ilots_fraicheur.pdf?openfile_analytics=4043
+  publication_or_effective_date: 2018-07
+  supporting_page_or_section: Note 131 physical page 5; Paris dataset description,
+    classification paragraph

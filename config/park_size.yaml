@@ -1,0 +1,11 @@
+schema_version: '2.0.0'
+base_config: config/phase1de.yaml
+output_dir: data/harmonized/park_size
+cache_dir: data/harmonized/park_size_cache
+report_dir: reports/park_size
+dashboard_dir: dashboard/data/park_size
+minimum_areas:
+  - {area_id: none, label: No minimum, minimum_m2: 0}
+  - {area_id: ha1, label: At least 1 hectare, minimum_m2: 10000}
+default_area_id: ha1
+focus_city_id: '94076'

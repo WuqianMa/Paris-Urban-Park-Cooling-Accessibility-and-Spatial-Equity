@@ -1,0 +1,9 @@
+schema_version: 1
+analysis_crs: EPSG:2154
+buffer_m: 1000
+buffer_rationale: Preparation buffer only; not a cooling-distance or pedestrian-catchment assumption. Increase for later network boundary sensitivity.
+cities:
+  - {name: Cachan, insee: '94016'}
+  - {name: Villejuif, insee: '94076'}
+  - name: Paris
+    insee: '75056'

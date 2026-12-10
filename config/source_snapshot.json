@@ -1,0 +1,1045 @@
+{
+  "note": "Acquisition fingerprints for the bundled analytical snapshot. Mutable providers may not reproduce identical bytes. Original archive and mask files are acquired, not redistributed. The generic arrondissement command writes municipal_arrondissements_2026.geojson instead of the original filename.",
+  "files": [
+    {
+      "path": "data/raw/admin/communes_2026.geojson",
+      "source_url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2026%3Acommune&OUTPUTFORMAT=application%2Fjson&SRSNAME=EPSG%3A4326&FILTER=%3Cfes%3AFilter+xmlns%3Afes%3D%22http%3A%2F%2Fwww.opengis.net%2Ffes%2F2.0%22%3E%3Cfes%3AOr%3E%3Cfes%3APropertyIsEqualTo%3E%3Cfes%3AValueReference%3Ecode_insee%3C%2Ffes%3AValueReference%3E%3Cfes%3ALiteral%3E94016%3C%2Ffes%3ALiteral%3E%3C%2Ffes%3APropertyIsEqualTo%3E%3Cfes%3APropertyIsEqualTo%3E%3Cfes%3AValueReference%3Ecode_insee%3C%2Ffes%3AValueReference%3E%3Cfes%3ALiteral%3E94076%3C%2Ffes%3ALiteral%3E%3C%2Ffes%3APropertyIsEqualTo%3E%3Cfes%3APropertyIsEqualTo%3E%3Cfes%3AValueReference%3Ecode_insee%3C%2Ffes%3AValueReference%3E%3Cfes%3ALiteral%3E75056%3C%2Ffes%3ALiteral%3E%3C%2Ffes%3APropertyIsEqualTo%3E%3C%2Ffes%3AOr%3E%3C%2Ffes%3AFilter%3E",
+      "bytes": 53476,
+      "sha256": "24b4afc14666f76133c50323779f1817328e4e2015927eb6d84ee5227a57597b",
+      "acquired_at": "2026-12-10T03:55:13.338719+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/admin/paris_arrondissements_2026.geojson",
+      "source_url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ADMINEXPRESS-COG.2026%3Aarrondissement_municipal&OUTPUTFORMAT=application%2Fjson&SRSNAME=EPSG%3A4326&FILTER=%3Cfes%3AFilter+xmlns%3Afes%3D%22http%3A%2F%2Fwww.opengis.net%2Ffes%2F2.0%22%3E%3Cfes%3APropertyIsEqualTo%3E%3Cfes%3AValueReference%3Ecode_insee_de_la_commune_de_rattach%3C%2Ffes%3AValueReference%3E%3Cfes%3ALiteral%3E75056%3C%2Ffes%3ALiteral%3E%3C%2Ffes%3APropertyIsEqualTo%3E%3C%2Ffes%3AFilter%3E",
+      "bytes": 136560,
+      "sha256": "ec514d354734009db9148820cbcb09bcade413df5cf197466f427be7d043ec9e",
+      "acquired_at": "2026-12-10T03:55:13.529153+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/cooling/paris_reference.geojson",
+      "source_url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/ilots-de-fraicheur-espaces-verts-frais/exports/geojson",
+      "bytes": 9388505,
+      "sha256": "2a1aec349111e2e69ed098ca4f50e9a98b7acf9bea37a8cdfc38ac6bbcc0b748",
+      "acquired_at": "2026-12-10T03:55:23.200973+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/filosofi/Filosofi2021_carreaux_200m_gpkg.zip",
+      "source_url": "https://www.insee.fr/fr/statistiques/fichier/8735162/Filosofi2021_carreaux_200m_gpkg.zip",
+      "bytes": 309208796,
+      "sha256": "2bb4ba8d38a9c7c90313ba7018b96fd0475d331a67c1059f84ba85d5937b86ee",
+      "acquired_at": "2026-12-10T03:56:18.808801+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/osm/ile-de-france-261208.osm.pbf",
+      "source_url": "https://download.geofabrik.de/europe/france/ile-de-france/ile-de-france-261208.osm.pbf",
+      "bytes": 341216399,
+      "sha256": "b21fc28708193c3259538ebdd4a2b83a20c700f2237347ad17a7d0e9aeea4287",
+      "acquired_at": "2026-12-10T04:05:43.335469+01:00",
+      "last_modified": "Wed, 09 Dec 2026 00:19:24 GMT"
+    },
+    {
+      "path": "data/raw/osm/ile-de-france-261208.osm.pbf.md5",
+      "source_url": "https://download.geofabrik.de/europe/france/ile-de-france/ile-de-france-261208.osm.pbf.md5",
+      "bytes": 63,
+      "sha256": "af88f1fb1d786d3fd7e004fe792d2964f288105f5717b0edb5c7c1f2cea07d59",
+      "acquired_at": "2026-12-10T04:05:43.738185+01:00",
+      "last_modified": "Wed, 09 Dec 2026 00:19:24 GMT"
+    },
+    {
+      "path": "data/raw/osm/ile-de-france.geojson",
+      "source_url": "https://download.geofabrik.de/europe/france/ile-de-france.geojson",
+      "bytes": 16682,
+      "sha256": "b44530ec92fe1d9849679b8d329d7d49cec6efb32b4c395c6a4cf1d3ff2e184b",
+      "acquired_at": "2026-12-10T04:05:44.062920+01:00",
+      "last_modified": "Wed, 09 Dec 2026 00:19:15 GMT"
+    },
+    {
+      "path": "data/raw/parks/ipr_regional.geojson",
+      "source_url": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/exports/geojson",
+      "bytes": 36484739,
+      "sha256": "d2e03f667fcb60924e1ceb17bd61c65545d4927091798639a2ad70ee0f61f9c5",
+      "acquired_at": "2026-12-10T03:55:18.934630+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x002_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=640267.4769497473%2C6860499.126442032%2C642315.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1118541,
+      "sha256": "221aa447209e5fa92cf72188547beaa2bf7a1c17092804bec3bf1ec49e82b73c",
+      "acquired_at": "2026-12-10T04:49:31.727592+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x002_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=640267.4769497473%2C6862547.126442032%2C642315.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1076018,
+      "sha256": "4908f0cb0df667672cd7082168ea9169fd2c72e9dc3e087312d6bdf526cfab8c",
+      "acquired_at": "2026-12-10T04:49:33.764795+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x003_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=642315.4769497473%2C6858451.126442032%2C644363.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 788633,
+      "sha256": "148963230b5454585c49838273063179483c72e5d9961ad72b2fd93faad4931d",
+      "acquired_at": "2026-12-10T04:49:35.645539+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x003_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=642315.4769497473%2C6860499.126442032%2C644363.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 966841,
+      "sha256": "9796cc98fc3da24cccb1a8720d666465adbe3c1971037fe4093f92d2525feddd",
+      "acquired_at": "2026-12-10T04:49:37.570246+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x003_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=642315.4769497473%2C6862547.126442032%2C644363.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 947578,
+      "sha256": "cf8026f8dd5e27db921803f6dffb00b32fb48d40d4558b556089d818448acecb",
+      "acquired_at": "2026-12-10T04:49:39.367499+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x003_y013.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=642315.4769497473%2C6864595.126442032%2C644363.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 734443,
+      "sha256": "9c5253806e9f3ab8a9757e4773d1f40d4de3a84bceb4e5df2249fb7e54df102b",
+      "acquired_at": "2026-12-10T04:49:41.480675+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x004_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6856403.126442032%2C646411.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 944920,
+      "sha256": "08391628daa42e747034a256e40a5365f6eef033498eb7024d7a7b47015142a1",
+      "acquired_at": "2026-12-10T04:49:43.781271+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x004_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6858451.126442032%2C646411.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 631117,
+      "sha256": "532c21d3656121c30e75299b2179629af5dcd5509560b8b27ebda5b0b8fd0450",
+      "acquired_at": "2026-12-10T04:49:45.597313+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x004_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6860499.126442032%2C646411.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 985581,
+      "sha256": "083e09db907eda69c22e6ebfeeb75fb56d1682efd4af460c659f6e37a3033da7",
+      "acquired_at": "2026-12-10T04:49:47.422872+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x004_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6862547.126442032%2C646411.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1161956,
+      "sha256": "d707ecd54ff5b6a0229beb08d3ae5ebfa5103e9e8e7778ad39b8dda1ca7db1dc",
+      "acquired_at": "2026-12-10T04:49:49.432486+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x004_y013.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6864595.126442032%2C646411.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 687262,
+      "sha256": "b0e41a0fa3dd6a233d8faf994032cfa725be70bc8e2fd5b32e2468050b1796b4",
+      "acquired_at": "2026-12-10T04:49:51.208237+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x005_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6856403.126442032%2C648459.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 937616,
+      "sha256": "a3921052a13249e0919fe64267c4a8fc8e35f81f7c928cbbd5151f1db0f7346c",
+      "acquired_at": "2026-12-10T04:49:53.091546+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x005_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6858451.126442032%2C648459.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 644060,
+      "sha256": "3b58eaa5a8ef432ff66ad63de70d361f23f10763a7adf5ae4163728306005ed8",
+      "acquired_at": "2026-12-10T04:49:54.773055+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x005_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6860499.126442032%2C648459.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 555365,
+      "sha256": "9340a8a0fccee4e2a25f7464348040575d3c89faf2d431f155ac6ef276359fe0",
+      "acquired_at": "2026-12-10T04:49:56.465121+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x005_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6862547.126442032%2C648459.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 624563,
+      "sha256": "244b6e8eebf95ea0287f24eb3ddc0655b2e06a62c6806b3d20800df948345136",
+      "acquired_at": "2026-12-10T04:49:58.177846+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x005_y013.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6864595.126442032%2C648459.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 743037,
+      "sha256": "12ce3dc9bc1b5a9bac78983e55e9680c3d27139b46ca82494cbb3f12559fbada",
+      "acquired_at": "2026-12-10T04:49:59.831008+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x005_y014.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6866643.126442032%2C648459.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 694327,
+      "sha256": "614be15ae019623495128d010972aca5d83fe136a46ca9661e9038819b04ce61",
+      "acquired_at": "2026-12-10T04:50:01.524394+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x006_y007.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6852307.126442032%2C650507.4769497473%2C6854355.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1102299,
+      "sha256": "ad015ef3494216331abc817b4d2baf0847efeccb63bb653e036c2d8685ebf9f9",
+      "acquired_at": "2026-12-10T04:50:03.547815+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x006_y008.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6854355.126442032%2C650507.4769497473%2C6856403.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 931379,
+      "sha256": "768805b26f2ddb32aeeab09001f5df680641091308d710f47d2a2d36ac412089",
+      "acquired_at": "2026-12-10T04:50:05.370516+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x006_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6856403.126442032%2C650507.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 794853,
+      "sha256": "e0c9646fde612ac9d26490be5a5dfc4920514e0d3880f31476b23c48d0dc966c",
+      "acquired_at": "2026-12-10T04:50:07.174064+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x006_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6858451.126442032%2C650507.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 627010,
+      "sha256": "d26b80c9b31fdd69a2a1b9c83f70cccc1222b47b6f1210b1a7023c524424db52",
+      "acquired_at": "2026-12-10T04:50:08.798437+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x006_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6860499.126442032%2C650507.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 599963,
+      "sha256": "7ffc88efd282086852d3e76449764d795d08ce4d50618283d9f06602d8376692",
+      "acquired_at": "2026-12-10T04:50:10.456591+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x006_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6862547.126442032%2C650507.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 436148,
+      "sha256": "9153df371759a82127e03d1323761058ca2477f1f6b33641300c99522b09a420",
+      "acquired_at": "2026-12-10T04:50:11.959524+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x006_y013.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6864595.126442032%2C650507.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 474293,
+      "sha256": "fe8105a3d53d0acf9baf4bd17f887245731da4833d18cc6cf9b1f14d7e7c8ee2",
+      "acquired_at": "2026-12-10T04:50:13.480957+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x006_y014.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6866643.126442032%2C650507.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 585712,
+      "sha256": "6cbfad47a10806066cf249b1665ca4d2f762b33262995ce260c90add098c6b29",
+      "acquired_at": "2026-12-10T04:50:15.191456+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x007_y007.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6852307.126442032%2C652555.4769497473%2C6854355.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1028396,
+      "sha256": "4e6a967c13a85071267fc7d115859f341252d00517572195373a4aa4c8d2ac56",
+      "acquired_at": "2026-12-10T04:50:17.100871+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x007_y008.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6854355.126442032%2C652555.4769497473%2C6856403.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1004823,
+      "sha256": "f44cce5027c5a46a9690c794308533d0817c501afaba0e85bcd90a9916522ae4",
+      "acquired_at": "2026-12-10T04:50:18.966942+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x007_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6856403.126442032%2C652555.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 842347,
+      "sha256": "7eaad3338e4cb498f06a353e48863abd6ddb17ef1b90a41dc747344f82e2c636",
+      "acquired_at": "2026-12-10T04:50:20.811786+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x007_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6858451.126442032%2C652555.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 695426,
+      "sha256": "a166e640cf45c0f9e635729abc5665ee099b0231a533af368c05a1fb55432feb",
+      "acquired_at": "2026-12-10T04:50:22.566187+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x007_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6860499.126442032%2C652555.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 403373,
+      "sha256": "aefb8527966beb2e72f79b128f65a09aec41916a4039ea6f6e6b40ef4ca41bfb",
+      "acquired_at": "2026-12-10T04:50:24.469610+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x007_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6862547.126442032%2C652555.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 224955,
+      "sha256": "870c2228411b88c171208152d9d26bd1e2e4c21f76ca547b5d3ac9ef606e311a",
+      "acquired_at": "2026-12-10T04:50:26.374340+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x007_y013.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6864595.126442032%2C652555.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 450494,
+      "sha256": "6209edc41c692e8d5b17a568191b860d682e697ca249abde2bd105f29dc8a475",
+      "acquired_at": "2026-12-10T04:50:27.983344+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x007_y014.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6866643.126442032%2C652555.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 621389,
+      "sha256": "2fdd187e5d5eaa399a0af8ce5974e7ca516c5579c9119cd821847d9dc88fd3a5",
+      "acquired_at": "2026-12-10T04:50:29.636003+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x008_y007.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6852307.126442032%2C654603.4769497473%2C6854355.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 978836,
+      "sha256": "f96fd48e94a5726f979ea5305adec1e61c01efd41d9f2e34624141a6d893cf1b",
+      "acquired_at": "2026-12-10T04:50:31.656280+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x008_y008.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6854355.126442032%2C654603.4769497473%2C6856403.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 912177,
+      "sha256": "09644a64e6e61873b99921abacf22d53c87c3f12023df63bd514a00bd82f8863",
+      "acquired_at": "2026-12-10T04:50:33.490368+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x008_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6856403.126442032%2C654603.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 789060,
+      "sha256": "65235e8e3a425d1ca9b72be44d96b6f6589585e55f5cfb99e01dd5bfc0e508ad",
+      "acquired_at": "2026-12-10T04:50:35.125608+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x008_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6858451.126442032%2C654603.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 610464,
+      "sha256": "db06f416940a860181e38ee882b2aa31360d22fce258a8a2708a4aa90606bb85",
+      "acquired_at": "2026-12-10T04:50:36.785268+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x008_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6860499.126442032%2C654603.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 478773,
+      "sha256": "debd316b5ce8148074dc752319e67eadb440fa69bc46ecbe4c163b954d17602e",
+      "acquired_at": "2026-12-10T04:50:38.434006+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x008_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6862547.126442032%2C654603.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 477749,
+      "sha256": "a089dce898646fce95715a00f8df60aa7db10d03ca282d790031314ad0ad6892",
+      "acquired_at": "2026-12-10T04:50:40.102886+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x008_y013.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6864595.126442032%2C654603.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 546435,
+      "sha256": "ed9996917497d569a5fa3e218a4b119fbd954a2ae0f82b93f018c119f379ca1e",
+      "acquired_at": "2026-12-10T04:50:41.783146+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x008_y014.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6866643.126442032%2C654603.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 547501,
+      "sha256": "1d18267b4d1a1a7b7c4843941fc8e886758e01af53a5371f5b49a250c1e9679f",
+      "acquired_at": "2026-12-10T04:50:43.495685+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x009_y007.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6852307.126442032%2C656651.4769497473%2C6854355.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 862764,
+      "sha256": "78ee84402485a86ab045794af62f5213b866ca60ea8587fa3b844e38240eaed6",
+      "acquired_at": "2026-12-10T04:50:45.478529+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x009_y008.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6854355.126442032%2C656651.4769497473%2C6856403.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 877272,
+      "sha256": "cdf418285351bc150c5ca21ee135e0354506856e474d4adf8e6a3c83d612f99b",
+      "acquired_at": "2026-12-10T04:50:47.332929+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x009_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6856403.126442032%2C656651.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 564894,
+      "sha256": "e1c0bd502b4554a2b8b510b6468ab2cefccb8a9b1c4dc8db12a1cb4ba7371a61",
+      "acquired_at": "2026-12-10T04:50:49.006193+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x009_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6858451.126442032%2C656651.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 653544,
+      "sha256": "d0c31b84479b1f07065f46c279f97cc7be7291db5b4bb9091ed2ad39ce7f4037",
+      "acquired_at": "2026-12-10T04:50:50.734343+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x009_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6860499.126442032%2C656651.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 682678,
+      "sha256": "e1dcc1d609f6c13606ceefd3a05ac034271a3333508eb62b0f59202b2e9b6913",
+      "acquired_at": "2026-12-10T04:50:52.442423+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x009_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6862547.126442032%2C656651.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 744781,
+      "sha256": "19968283b4f2702a45058c5b5db879d2266cfa4e788599ca874beac15c8a3579",
+      "acquired_at": "2026-12-10T04:50:54.228734+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x009_y013.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6864595.126442032%2C656651.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 745877,
+      "sha256": "5f26fc0ebd4bc102d90185bb652b3a574ad9e07e3eeae12f8560852de8aaccbd",
+      "acquired_at": "2026-12-10T04:50:56.003202+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x009_y014.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6866643.126442032%2C656651.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 680774,
+      "sha256": "02c8b240a55492de7e1e7e77572ff102c730275a341e7e2b632de8deddf60e10",
+      "acquired_at": "2026-12-10T04:50:57.658316+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x010_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6856403.126442032%2C658699.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 857246,
+      "sha256": "e2d75a5b0bf7809cfdfa038c7f6aa3b8d05104df43cfb39561864f6b5e5cb6d4",
+      "acquired_at": "2026-12-10T04:50:59.552350+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x010_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6858451.126442032%2C658699.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1114346,
+      "sha256": "b55794c90724a55fd9c2d40c3ea47e693f401eab54d5218104d8a7e531f238f7",
+      "acquired_at": "2026-12-10T04:51:01.389059+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x010_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6860499.126442032%2C658699.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 673753,
+      "sha256": "4be0287bb2498ac05ea75db35d37b6be82d33b2c3b9d511c94e0eb4418aaeca9",
+      "acquired_at": "2026-12-10T04:51:03.029777+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x010_y012.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6862547.126442032%2C658699.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 843116,
+      "sha256": "ac73985e4baa98bdb1474ee78be4e1d3af85d2ba45cb458c6bfc5bce85d5434a",
+      "acquired_at": "2026-12-10T04:51:04.740127+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x010_y013.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6864595.126442032%2C658699.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 792624,
+      "sha256": "80f037da74021809cda503fe26efa3650bcf9d8f714e99699a1eb0c34996e6b6",
+      "acquired_at": "2026-12-10T04:51:06.438222+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x010_y014.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6866643.126442032%2C658699.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 758027,
+      "sha256": "4d8ec99a46250b7371fc22ef2f7b0270da8d4af5e87b8300ed7afdc38c81147f",
+      "acquired_at": "2026-12-10T04:51:08.194307+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x011_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=658699.4769497473%2C6856403.126442032%2C660747.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 964045,
+      "sha256": "832aca394a8bf60ffbbd4a3a8b01f4a41a419f4d96c4d6819da9adade6e2def7",
+      "acquired_at": "2026-12-10T04:51:09.984091+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x011_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=658699.4769497473%2C6858451.126442032%2C660747.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1159308,
+      "sha256": "c66ca10470a1ba2d101b51e7619562d01e377cec6afa67febe3fec55f9cfe728",
+      "acquired_at": "2026-12-10T04:51:11.917733+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x011_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=658699.4769497473%2C6860499.126442032%2C660747.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 886580,
+      "sha256": "ef34a54c29472a457be6096437d56ef08980dbf8327a55de489d6d6cdcf15cd6",
+      "acquired_at": "2026-12-10T04:51:13.766296+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x012_y009.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=660747.4769497473%2C6856403.126442032%2C662795.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1018071,
+      "sha256": "5877643d98aba4e1b4da187760a68676ddd4e33e39fba63f10bbb6b3070fe86d",
+      "acquired_at": "2026-12-10T04:51:15.622943+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x012_y010.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=660747.4769497473%2C6858451.126442032%2C662795.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 1046535,
+      "sha256": "321ccd0cbd853cfeab545e5a590b78fc55ef4a896dc271e2f7f02909cdf5e610",
+      "acquired_at": "2026-12-10T04:51:17.456169+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/phase1a_apur/masks/x012_y011.lerc",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=660747.4769497473%2C6860499.126442032%2C662795.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=lerc&lercVersion=2&pixelType=U8&compressionTolerance=0&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&mosaicRule=%7B%22mosaicMethod%22%3A+%22esriMosaicLockRaster%22%2C+%22lockRasterIds%22%3A+%5B1%5D%7D&f=image",
+      "bytes": 955318,
+      "sha256": "f3677f01466e3019ba4d4d0806942f074ab8b45bf3f10e33994f4740c78186db",
+      "acquired_at": "2026-12-10T04:51:19.278836+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x002_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=640267.4769497473%2C6860499.126442032%2C642315.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 8820902,
+      "sha256": "c3e1f62cbc0af3b9a41f1d7e5bf16a60a73e2cb7b05791d0fb054f888a9d7b0e",
+      "acquired_at": "2026-12-10T03:56:46.023770+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x002_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=640267.4769497473%2C6862547.126442032%2C642315.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 7390596,
+      "sha256": "48f5e5950d96bdc98558a6ca2173e08b9a1bc6215536591bfca855077b0c2760",
+      "acquired_at": "2026-12-10T03:56:48.526412+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x003_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=642315.4769497473%2C6858451.126442032%2C644363.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5749658,
+      "sha256": "80fcaa3e7444abda31853f70045b0751ede721c44525307538d7171fcbb3b72e",
+      "acquired_at": "2026-12-10T03:56:51.255567+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x003_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=642315.4769497473%2C6860499.126442032%2C644363.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 7394292,
+      "sha256": "1e4e1c5379a47dc64907d29cc899e6ba722d55308794863f14176480ad94461c",
+      "acquired_at": "2026-12-10T03:56:54.004996+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x003_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=642315.4769497473%2C6862547.126442032%2C644363.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 6745936,
+      "sha256": "2d2c8330582354f844999235c3d88ae6a38ba5cf8e66069352866d8a86a3f9c0",
+      "acquired_at": "2026-12-10T03:56:56.660014+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x003_y013.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=642315.4769497473%2C6864595.126442032%2C644363.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4501249,
+      "sha256": "9e792937e045a724af13e6f5ccf79629b56b0eef195198aa8d1d9c816804bd5a",
+      "acquired_at": "2026-12-10T03:56:58.982536+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x004_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6856403.126442032%2C646411.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 6137599,
+      "sha256": "ed9d97666e061c0f723a4bd8cd88085b45119bb5baf696ec063d336db506d44a",
+      "acquired_at": "2026-12-10T03:57:01.815434+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x004_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6858451.126442032%2C646411.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3465413,
+      "sha256": "f7c02edbd363d144c1d976588a15adc073601a19c982fa2b881e20e609cc8fff",
+      "acquired_at": "2026-12-10T03:57:03.752760+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x004_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6860499.126442032%2C646411.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 8022740,
+      "sha256": "18998697a5c4ac2f516f13b2d381bf0c82d04df4e9006f56a129480570744ef6",
+      "acquired_at": "2026-12-10T03:57:06.435694+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x004_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6862547.126442032%2C646411.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 11169095,
+      "sha256": "a8bbe588ed5abe8a830e97db4c10d8bd501db8adf118f6a3d109a2bed8f3325d",
+      "acquired_at": "2026-12-10T03:57:09.831405+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x004_y013.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=644363.4769497473%2C6864595.126442032%2C646411.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3913714,
+      "sha256": "7efb92f33994ed3a0db9b96b43c918f6db856688e27e086c6df5ac7b2868328d",
+      "acquired_at": "2026-12-10T03:57:11.968480+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x005_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6856403.126442032%2C648459.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5673681,
+      "sha256": "b08585aed18b28553f4cc09248ff02262ddbd0a173c8963b551d25242c59b778",
+      "acquired_at": "2026-12-10T03:57:14.198552+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x005_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6858451.126442032%2C648459.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3829150,
+      "sha256": "8c50d16a80ddba198993b242035f88d8785e3a50344631742be6d2b6e9913899",
+      "acquired_at": "2026-12-10T03:57:16.127358+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x005_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6860499.126442032%2C648459.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 2974671,
+      "sha256": "a13cb3c6e41de88effedfdaa12b9b18cc2bf6776559b7b7c1f9961476e1efbba",
+      "acquired_at": "2026-12-10T03:57:17.864429+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x005_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6862547.126442032%2C648459.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4041808,
+      "sha256": "1de00799a1d8d348123eb3d61cd0439a5ee1f738ffd7d62afe29ef9a663320ab",
+      "acquired_at": "2026-12-10T03:57:20.060417+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x005_y013.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6864595.126442032%2C648459.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4230173,
+      "sha256": "cb883df5a028fd63dcf1f63540fd98ccbfd1bbdb4b2bf10abc7b96cbb4933aa3",
+      "acquired_at": "2026-12-10T03:57:22.504898+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x005_y014.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=646411.4769497473%2C6866643.126442032%2C648459.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3855842,
+      "sha256": "e79f7f0976a74f6a806448a2d8beff0a5ce8de1d2b11952a35c3ac6ecdc6d53d",
+      "acquired_at": "2026-12-10T03:57:24.525838+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x006_y007.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6852307.126442032%2C650507.4769497473%2C6854355.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 7951885,
+      "sha256": "baadabdc78ffd8542a4187d63718445472546a5489358367f61a5ce3cdd5394b",
+      "acquired_at": "2026-12-10T03:57:27.247269+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x006_y008.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6854355.126442032%2C650507.4769497473%2C6856403.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5946658,
+      "sha256": "c3eeedaaa01f3f9d390eeac18240aad49572bda2ee30794994ed9676f7dad868",
+      "acquired_at": "2026-12-10T03:57:29.554568+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x006_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6856403.126442032%2C650507.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4725003,
+      "sha256": "d7992f276eef58f289e11ac09144154c226584fdca4828a1b64b7bcd4d53bd9d",
+      "acquired_at": "2026-12-10T03:57:31.511398+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x006_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6858451.126442032%2C650507.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3410329,
+      "sha256": "7de0d9b0c1c637db43976a2b892a4c3b43c886b0c5d9d0754a48072345580b6a",
+      "acquired_at": "2026-12-10T03:57:33.299123+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x006_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6860499.126442032%2C650507.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3525892,
+      "sha256": "7fedbb31994a7aa1e3b6b0fee26df054da1dbd2eddfab48fadb87fe951aa7f62",
+      "acquired_at": "2026-12-10T03:57:35.075311+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x006_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6862547.126442032%2C650507.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 2738362,
+      "sha256": "0c3c062943c913fecf67cb80faf92a0e76adf5f2fb3e5cacc996b0000c3625b0",
+      "acquired_at": "2026-12-10T03:57:36.818072+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x006_y013.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6864595.126442032%2C650507.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 2598331,
+      "sha256": "3f2b7978a9a72ef3c36b0e7a38d41f53e7758f31e01a320869fef1103dcd84d8",
+      "acquired_at": "2026-12-10T03:57:38.424539+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x006_y014.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=648459.4769497473%2C6866643.126442032%2C650507.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3286744,
+      "sha256": "61a89f398eb1b74fe6b7769bf01f05d320b8cfb76e84937981c6c914c45661e8",
+      "acquired_at": "2026-12-10T03:57:40.284300+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x007_y007.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6852307.126442032%2C652555.4769497473%2C6854355.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 7050553,
+      "sha256": "d583c02586c1f12140a7cdef904df4b82b092e51508fe037908766a024ab406b",
+      "acquired_at": "2026-12-10T03:57:42.808972+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x007_y008.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6854355.126442032%2C652555.4769497473%2C6856403.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 6687994,
+      "sha256": "b27c0a71cf9dd7b2979f30382cf648f4a5debe7ac4239a21ec42eda642f34cfb",
+      "acquired_at": "2026-12-10T03:57:45.006559+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x007_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6856403.126442032%2C652555.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5115993,
+      "sha256": "b1769127e96d4ac62265efe7f36d02bd78a981097f716c93d11c25fce2a8d498",
+      "acquired_at": "2026-12-10T03:57:47.153637+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x007_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6858451.126442032%2C652555.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4113465,
+      "sha256": "1a3ce783c91b4fcd41eca2a9702480625ab1a4fb6aa1faf78da26239a75d77c1",
+      "acquired_at": "2026-12-10T03:57:48.988900+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x007_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6860499.126442032%2C652555.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 2380702,
+      "sha256": "255aa5db653fab4c4be3a6557f9f6286ff7c20a5b622aca0f2ce332baeeb092c",
+      "acquired_at": "2026-12-10T03:57:50.647828+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x007_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6862547.126442032%2C652555.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 1293955,
+      "sha256": "f8f3023ad0a0b59a2235bcfbec7743e62e85ad63ea90222bce73ebeae2cd357d",
+      "acquired_at": "2026-12-10T03:57:52.127790+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x007_y013.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6864595.126442032%2C652555.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 2467553,
+      "sha256": "8f2fdb38289c754cc35c2e9dae466ff53f0b56804d7c13f8ce683e4660352dbc",
+      "acquired_at": "2026-12-10T03:57:53.722371+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x007_y014.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=650507.4769497473%2C6866643.126442032%2C652555.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3476875,
+      "sha256": "138450add185ffec02c2e6075b23c0564782762a59cef40e4953a2f43315de56",
+      "acquired_at": "2026-12-10T03:57:55.586528+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x008_y007.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6852307.126442032%2C654603.4769497473%2C6854355.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 6790793,
+      "sha256": "bb617cbb3a58dcf171a7ee660cf8f66a70aac49fa5e14dfb9510080d36ae67b5",
+      "acquired_at": "2026-12-10T03:57:57.917404+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x008_y008.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6854355.126442032%2C654603.4769497473%2C6856403.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5752680,
+      "sha256": "85ca93a92e798a81fa93ee9d526b15686a92d5596a3bff1ca2d661360a9bca21",
+      "acquired_at": "2026-12-10T03:58:00.007262+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x008_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6856403.126442032%2C654603.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4715363,
+      "sha256": "74e7ba593389ddb3dcbe6b9528e5cc45bd1b7cbe63beedf0a3dd550f78f928e3",
+      "acquired_at": "2026-12-10T03:58:01.933258+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x008_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6858451.126442032%2C654603.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3279530,
+      "sha256": "65f00f37b77976c1bf83927b1d3bcd3c5f318fdedf535417562f50831d00753e",
+      "acquired_at": "2026-12-10T03:58:03.646848+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x008_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6860499.126442032%2C654603.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 2556936,
+      "sha256": "50d6435a140fb22dcaf96df5528844f90cf9dc79bd8b29492b204fac8abbd747",
+      "acquired_at": "2026-12-10T03:58:05.278209+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x008_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6862547.126442032%2C654603.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 2511663,
+      "sha256": "72852f21139b08fa16a8822e6c022d6b59a9d712e4d93604706fc6da91a3127a",
+      "acquired_at": "2026-12-10T03:58:06.906446+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x008_y013.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6864595.126442032%2C654603.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 2868868,
+      "sha256": "79267307dc389d38336bd844bd9cadc147489003fb3d18e95e142b1661d1bcb4",
+      "acquired_at": "2026-12-10T03:58:08.604979+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x008_y014.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=652555.4769497473%2C6866643.126442032%2C654603.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3209593,
+      "sha256": "8b4692a7cb1e0f92273d56e0bd620130a541987301810115d6619ab0d3ff0b4f",
+      "acquired_at": "2026-12-10T03:58:10.355152+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x009_y007.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6852307.126442032%2C656651.4769497473%2C6854355.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 6488939,
+      "sha256": "5799e044aeea74f12584a47fd0b9c8fd5dd7da41236320fa7de2def38d5456b3",
+      "acquired_at": "2026-12-10T03:58:12.639107+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x009_y008.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6854355.126442032%2C656651.4769497473%2C6856403.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5610512,
+      "sha256": "bb6858e68bae9a6e3287d16fc1fa76b012464b31409946e29b1234ed8b2c751a",
+      "acquired_at": "2026-12-10T03:58:14.630135+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x009_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6856403.126442032%2C656651.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3087003,
+      "sha256": "b8d61f02865b7b09cf5602cb588641e46ad59d5919529788e6c9e5c5831a88ce",
+      "acquired_at": "2026-12-10T03:58:16.214343+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x009_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6858451.126442032%2C656651.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3920022,
+      "sha256": "d9918d72ddf2921d3e7fcefd89dfd3a3ad4c51d8126d0887ac1dc78e0244e44e",
+      "acquired_at": "2026-12-10T03:58:18.003740+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x009_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6860499.126442032%2C656651.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3839485,
+      "sha256": "78c48d3da38f34f6eaf6f935913371d806dccda563814760c942b378ed6f491f",
+      "acquired_at": "2026-12-10T03:58:19.856357+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x009_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6862547.126442032%2C656651.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4236313,
+      "sha256": "767a3453cb935765c2556ae298f6ca1f64fcacdef29693f08d0c4210b4bb6060",
+      "acquired_at": "2026-12-10T03:58:21.796809+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x009_y013.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6864595.126442032%2C656651.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4559540,
+      "sha256": "bec98f94201eb6e6988211b0099af8bd297efbbf49acf9c027dfddfc2602fc6b",
+      "acquired_at": "2026-12-10T03:58:23.925194+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x009_y014.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=654603.4769497473%2C6866643.126442032%2C656651.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 4203806,
+      "sha256": "f542b65ad028cc6fe717a6dc8fafbd8d538e5a6d7fd1450a4c1dc6058523ab04",
+      "acquired_at": "2026-12-10T03:58:26.251041+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x010_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6856403.126442032%2C658699.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 6088853,
+      "sha256": "d13b502205c52701198de407781382f94f8f599cc622a078cf2050f32027b51f",
+      "acquired_at": "2026-12-10T03:58:28.588435+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x010_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6858451.126442032%2C658699.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 10637721,
+      "sha256": "fa715de4245916835af186b95ddbec786e709596831846d217bd9ab0aeb68a83",
+      "acquired_at": "2026-12-10T03:58:31.397484+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x010_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6860499.126442032%2C658699.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 3756361,
+      "sha256": "bfbd6346dfe22bb26a8e3e0a5688c10be038ba8a2d2e8bfe018fc5b7ac47be22",
+      "acquired_at": "2026-12-10T03:58:33.372338+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x010_y012.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6862547.126442032%2C658699.4769497473%2C6864595.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5161029,
+      "sha256": "eaa63a63b6eddc90b4ac93740404ffaa38f71e7029cda0fd5037041d2c626a7b",
+      "acquired_at": "2026-12-10T03:58:35.878534+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x010_y013.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6864595.126442032%2C658699.4769497473%2C6866643.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5424637,
+      "sha256": "573edd393fe2cf95edd66b5ae039b51e34fabfa4f42669e3ff1373ad06b8db61",
+      "acquired_at": "2026-12-10T03:58:38.141716+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x010_y014.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=656651.4769497473%2C6866643.126442032%2C658699.4769497473%2C6868691.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5025417,
+      "sha256": "04b7d7b570c0f52410c35ff28626894cc07d1a16716efe059f2946b1d66181ec",
+      "acquired_at": "2026-12-10T03:58:40.645566+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x011_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=658699.4769497473%2C6856403.126442032%2C660747.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 7602141,
+      "sha256": "a23b4d681a1394d38db91d8b93da18609e2519a5518806fb35554196ce475740",
+      "acquired_at": "2026-12-10T03:58:43.500538+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x011_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=658699.4769497473%2C6858451.126442032%2C660747.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 12027965,
+      "sha256": "ac9d84abe232ff32f47f650d418c6caccb9c8c2796b03867ea2ff06be232bf7a",
+      "acquired_at": "2026-12-10T03:58:46.565335+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x011_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=658699.4769497473%2C6860499.126442032%2C660747.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 5962475,
+      "sha256": "700c5aaccfc32094f6376b5fd05249d2c2b4a1c303569bee39874e8573165b05",
+      "acquired_at": "2026-12-10T03:58:49.330527+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x012_y009.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=660747.4769497473%2C6856403.126442032%2C662795.4769497473%2C6858451.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 6946362,
+      "sha256": "5c424b156cfccbde7c178e1976c291dc399fee4ea43a3d84eb57be2aa83eda3d",
+      "acquired_at": "2026-12-10T03:58:51.607328+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x012_y010.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=660747.4769497473%2C6858451.126442032%2C662795.4769497473%2C6860499.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 7649818,
+      "sha256": "beeb02763ce4cb2b844d196b845e5175dff6391aae98f95162ed070aa271ef40",
+      "acquired_at": "2026-12-10T03:58:54.209660+01:00",
+      "last_modified": null
+    },
+    {
+      "path": "data/raw/vegetation/tiles/x012_y011.tif",
+      "source_url": "https://carto2.apur.org/apur/rest/services/OPENDATA/HAUTEUR_VEGETATION_2021/ImageServer/exportImage?bbox=660747.4769497473%2C6860499.126442032%2C662795.4769497473%2C6862547.126442032&bboxSR=2154&imageSR=2154&size=2048%2C2048&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&compression=LZ77&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D&f=image",
+      "bytes": 6323316,
+      "sha256": "2ff7455229b97b60c01ce65eedb7467a395e9befd65eb07404ddbab0f8b56e47",
+      "acquired_at": "2026-12-10T03:58:56.455752+01:00",
+      "last_modified": null
+    }
+  ]
+}

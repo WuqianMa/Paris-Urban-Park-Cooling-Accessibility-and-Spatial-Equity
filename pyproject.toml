@@ -1,0 +1,10 @@
+[project]
+name = "park-harmonizer"
+version = "0.1.0"
+description = "Park access and vegetation proxy research with explicit source uncertainty"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

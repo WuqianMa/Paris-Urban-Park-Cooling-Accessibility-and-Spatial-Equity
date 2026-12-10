@@ -1,0 +1,46 @@
+name: Release checks
+on:
+  push:
+    branches: [public-release, main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pip check
+      - run: python -m pytest -ra
+      - run: python scripts/reproduce.py
+      - run: python scripts/build_dashboard.py
+      - run: node --test dashboard/app/model.test.mjs dashboard/app/research-model.test.mjs
+      - name: Serve release and check Cachan
+        shell: bash
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 --directory dashboard/app/dist > artifacts/release-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          python - <<'PY'
+          import time,urllib.request
+          for attempt in range(30):
+              try:
+                  urllib.request.urlopen('http://127.0.0.1:8000',timeout=2).close()
+                  break
+              except OSError:
+                  time.sleep(0.2)
+          else:
+              raise SystemExit('Static server did not start')
+          PY
+          python scripts/check_dashboard.py --city 94016

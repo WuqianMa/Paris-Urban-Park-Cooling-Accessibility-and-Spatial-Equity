@@ -1,0 +1,48 @@
+schema_version: '1.0.0'
+study_registry: config/cities.yaml
+analysis_crs: EPSG:2154
+phase1a_dir: data/harmonized/phase1a
+report_dir: reports/phase1bc
+cache_dir: data/harmonized/phase1bc_cache
+characterization:
+  output_dir: data/harmonized/phase1b
+  height_threshold_m: 8
+  high_comparator: strictly_greater
+  categories: {low_below: 0.25, moderate_through: 0.5}
+  zero_background_high_status: unknown
+  source_nodata_high_status: unknown
+  pixel_allocation: exact_polygon_pixel_intersection
+  exploratory_scenario: source_nodata_and_valid_zero_assumed_nonvegetation
+network:
+  output_dir: data/harmonized/phase1c
+  pbf: data/raw/osm/ile-de-france-261208.osm.pbf
+  source_timestamp: '2026-12-08T21:21:32Z'
+  default_highways: [footway, pedestrian, path, steps, living_street, residential, tertiary, secondary, primary, service, unclassified, track, bridleway, road, tertiary_link, secondary_link, primary_link]
+  forbidden_highways: [motorway, motorway_link, trunk, trunk_link, construction, proposed, raceway, bus_guideway]
+  explicit_foot_only_highways: [cycleway]
+  allowed_access: ['yes', designated, permissive, official]
+  allowed_access_values_are_strings: true
+  gate_types: [gate, lift_gate, swing_gate, kissing_gate, entrance, stile, turnstile, cycle_barrier, bollard, motorcycle_barrier]
+  passable_node_barriers: [gate, lift_gate, swing_gate, kissing_gate, entrance, stile, turnstile, cycle_barrier, bollard, motorcycle_barrier, kerb, cattle_grid, chain, block, log, bus_trap, horse_stile, bump_gate]
+  entrance_barrier_types: [gate, lift_gate, swing_gate, kissing_gate, entrance, stile, turnstile]
+  blocking_linear_barriers: [fence, wall, retaining_wall, hedge, city_wall]
+  gate_gap_tolerance_m: 3
+  observed_entrance_boundary_tolerance_m: 12
+  observed_entrance_snap_m: 5
+  origin_snap_limit_m: 100
+  origin_candidate_count_limit: 24
+  conditional_access: excluded
+accessibility:
+  output_dir: data/harmonized/phase1c
+  eligible_opening_statuses: [open]
+  eligible_fee_statuses: [free]
+  minimum_connected_space_area_m2: 10000
+  smaller_parks_scenario: true
+  walking_speed_kmh: 4.8
+  sensitivity_speed_kmh: 3.6
+  thresholds_minutes: [5, 10]
+  primary_minutes: 10
+  comparator: strictly_less_than
+  population_allocation: uniform_within_native_cell_area_interpolation
+  origin: representative_point_of_city_cell_fragment
+  origin_connector: straight_line_model_assumption_with_mapped_obstacle_checks
