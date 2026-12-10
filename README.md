@@ -4,6 +4,8 @@ How does a vegetation-based cooling requirement change modeled walking access to
 
 This is an AI-assisted research proof of concept for Cachan, Villejuif and Paris. It combines source data, reusable GIS processing and an interactive research dashboard. Vegetation height is a proxy for potential shade and cooling. The project does not measure temperatures or provide a validated thermal assessment.
 
+[Open the live Park Access Observatory](https://wuqianma.github.io/Paris-Urban-Park-Cooling-Accessibility-and-Spatial-Equity/).
+
 ## Experimental design
 
 Each city has 12 comparable core experiments: two walking speeds (3.6 and 4.8 km/h), two minimum accessible-component areas (none and one hectare), and three destination sets:
@@ -25,7 +27,7 @@ python3 scripts/build_dashboard.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dashboard/app/dist
 ```
 
-Open <http://127.0.0.1:8000>. The dashboard includes two scenario maps, interactive Research Findings, demographic comparisons, park inspection, uncertainty, provenance and downloads. Serve the built `dist` directory on any static host. No private hosting configuration is supplied.
+Open <http://127.0.0.1:8000>. The dashboard includes two scenario maps, interactive Research Findings, demographic comparisons, park inspection, uncertainty, provenance and downloads. Serve the built `dist` directory on any static host. GitHub Pages publishes this directory through `.github/workflows/pages.yml` on pushes to `main`. The workflow builds the dashboard, runs the frontend tests and checks Cachan under the repository subpath before deployment. It uses the retained derived bundle. The site includes local copies of the data licence texts.
 
 For frontend validation, install Node.js 22+ and run:
 

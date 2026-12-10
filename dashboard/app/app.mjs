@@ -170,7 +170,8 @@ async function loadDocumentation(){
  try{
   const [licences,provenance]=await Promise.all([asset('source_licences.json'),asset('provenance.json')]);
   const speed=provenance.sources_and_method?.speed_reference;
-  $('data-source-links').innerHTML='<ul>'+licences.sources.map(source=>`<li><a href="${esc(source.source_url)}" target="_blank" rel="noopener">${esc(source.title)}</a> — ${esc(source.publisher)}. ${esc(source.version)}. <a href="${esc(source.license_url)}" target="_blank" rel="noopener">${esc(source.license)}</a>.</li>`).join('')+
+  const licenceLink=source=>/ODbL/i.test(source.license)?'./licenses/ODbL-1.0.txt':/Licence Ouverte/i.test(source.license)?'./licenses/Licence-Ouverte-2.0.md':source.license_url;
+  $('data-source-links').innerHTML='<ul>'+licences.sources.map(source=>`<li><a href="${esc(source.source_url)}" target="_blank" rel="noopener">${esc(source.title)}</a> — ${esc(source.publisher)}. ${esc(source.version)}. <a href="${esc(licenceLink(source))}" target="_blank" rel="noopener">${esc(source.license)}</a>.</li>`).join('')+
    (speed?.source_url?`<li><a href="${esc(speed.source_url)}" target="_blank" rel="noopener">Institut Paris Region walking-access assessment</a> — 3.6 km/h reference.</li>`:'')+
    '<li><a href="https://www.institutparisregion.fr/fileadmin/DataStorage/SavoirFaire/NosTravaux/planification/idf2040/sdrife/fascicules-cartes/okdecret/Sdrif_2025_OR.pdf" target="_blank" rel="noopener">SDRIF-E green-space access orientation (OR27)</a> — ten-minute and one-hectare policy references.</li></ul>';
  }catch(error){$('data-source-links').textContent='Source references could not be loaded: '+error.message+'. The downloadable source files are linked above.';}

@@ -30,6 +30,8 @@ staging=Path(tempfile.mkdtemp(prefix='.dashboard-build-',dir=ROOT/'tmp'))
 try:
  for name in ['index.html','styles.css','app.mjs','model.mjs','research.mjs','research-model.mjs','research.css']:shutil.copy2(app/name,staging/name)
  shutil.copytree(data,staging/'data')
+ (staging/'licenses').mkdir()
+ for name in ['ODbL-1.0.txt','Licence-Ouverte-2.0.md']:shutil.copy2(ROOT/'licenses'/name,staging/'licenses'/name)
  shutil.copy2(ROOT/'schemas/park_size.yaml',staging/'data/schema.yaml')
  (staging/'data/research_context.json').write_text(json.dumps(research_context(ROOT,catalog),indent=2)+'\n')
  if (app/'dist').exists():shutil.rmtree(app/'dist')
